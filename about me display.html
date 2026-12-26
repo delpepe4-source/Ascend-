@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Me</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:30px 22px;
+  background:#111310;
+  color:#eeeade;
+  font-family:'DM Sans',sans-serif;
+}
+
+.panel {
+  width:100%;
+  max-width:430px;
+  margin:auto;
+}
+
+h1 {
+  font-family:'Montserrat',sans-serif;
+  font-size:19px;
+  font-weight:400;
+  letter-spacing:2px;
+  margin:10px 0 38px;
+}
+
+.field {
+  margin-bottom:30px;
+}
+
+label {
+  display:block;
+  font-size:10px;
+  letter-spacing:1.7px;
+  color:#899b7c;
+  margin-bottom:12px;
+}
+
+input, textarea {
+  width:100%;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid #41443b;
+  border-radius:0;
+  outline:none;
+  color:#eeeade;
+  padding:10px 0 13px;
+  font:14px 'DM Sans',sans-serif;
+}
+
+input:focus, textarea:focus {
+  border-color:#899b7c;
+}
+
+input::placeholder, textarea::placeholder {
+  color:#777a70;
+}
+
+textarea {
+  min-height:110px;
+  resize:vertical;
+  line-height:1.7;
+}
+
+button {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:7px;
+  background:#899b7c;
+  color:#111310;
+  font:500 10px 'Montserrat',sans-serif;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+<main class="panel">
+
+  <h1>ABOUT ME</h1>
+
+  <div class="field">
+    <label for="name">YOUR NAME</label>
+    <input id="name" placeholder="Enter your name">
+  </div>
+
+  <div class="field">
+    <label for="birthday">BIRTHDAY</label>
+    <input id="birthday" type="date">
+  </div>
+
+  <div class="field">
+    <label for="about">A LITTLE ABOUT YOU</label>
+    <textarea id="about" placeholder="Tell us a little about yourself..."></textarea>
+  </div>
+
+  <button onclick="alert('Changes saved!')">SAVE CHANGES</button>
+
+</main>
+</body>
+</html>
