@@ -624,6 +624,313 @@ header {
   color: var(--muted);
 }
 
+/* NOURISH PANEL */
+
+.internal-screen.nourish-active {
+  padding-bottom: 65px;
+}
+
+.nourish-active .screen-top {
+  margin-bottom: 27px;
+  gap: 13px;
+}
+
+.nourish-active .screen-title {
+  font-size: 27px;
+  letter-spacing: -.8px;
+}
+
+.nourish-subtitle {
+  font-size: 13px;
+  color: #999b98;
+  margin-top: -20px;
+  margin-bottom: 27px;
+}
+
+.nourish-hero {
+  height: 205px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.08)),
+    url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85")
+    center 48% / cover;
+  margin-bottom: 30px;
+}
+
+.nourish-hero-content {
+  position: absolute;
+  left: 19px;
+  right: 19px;
+  bottom: 20px;
+}
+
+.nourish-eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #ddd;
+  margin-bottom: 9px;
+  font-weight: 600;
+}
+
+.nourish-hero h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 7px;
+}
+
+.nourish-hero p {
+  font-size: 11px;
+  color: #ddd;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+.nourish-section {
+  margin-bottom: 30px;
+}
+
+.nourish-section-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  letter-spacing: -.2px;
+  color: #f5f5f2;
+}
+
+.nourish-card {
+  background: #151616;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 13px;
+  padding: 19px;
+}
+
+.nourish-nutrition-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.nourish-nutrition-label {
+  color: #999b98;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.nourish-calories {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 35px;
+  font-weight: 500;
+  letter-spacing: -1.5px;
+}
+
+.nourish-calories-unit {
+  color: #999b98;
+  font-size: 11px;
+  padding-bottom: 6px;
+}
+
+.nourish-divider {
+  height: 1px;
+  background: rgba(255,255,255,.10);
+  margin: 19px 0;
+}
+
+.nourish-macro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.nourish-macro-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nourish-macro-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.nourish-macro-name {
+  color: #999b98;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.nourish-log-button {
+  height: 46px;
+  width: 100%;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f5f2;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  margin-top: 12px;
+}
+
+.nourish-calculator {
+  background: #151616;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 13px;
+  padding: 18px;
+  margin-top: 12px;
+}
+
+.nourish-calculator-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.nourish-calculator-subtitle {
+  color: #999b98;
+  font-size: 10px;
+  margin-bottom: 17px;
+}
+
+.nourish-field-row {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.nourish-field {
+  background: #202121;
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 7px;
+  height: 42px;
+  padding: 0 11px;
+  display: flex;
+  align-items: center;
+  color: #888;
+  font-size: 11px;
+}
+
+.nourish-food-field {
+  flex: 1;
+}
+
+.nourish-weight-field {
+  width: 105px;
+}
+
+.nourish-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.nourish-result {
+  background: #202121;
+  border-radius: 7px;
+  padding: 11px 5px;
+  text-align: center;
+}
+
+.nourish-result-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.nourish-result-label {
+  color: #999b98;
+  font-size: 8px;
+  letter-spacing: .5px;
+}
+
+.nourish-calculator-hint {
+  color: #777;
+  font-size: 9px;
+  text-align: center;
+  margin-top: 13px;
+}
+
+/* NOURISH EXPLORE PHOTO CARDS */
+
+.nourish-explore {
+  margin-top: 31px;
+}
+
+.nourish-photo-card {
+  height: 104px;
+  width: 100%;
+  border-radius: 11px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 11px;
+  background-size: cover;
+  background-position: center;
+}
+
+.nourish-photo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,.76),
+    rgba(0,0,0,.22)
+  );
+}
+
+.nourish-recipe-card {
+  background-image:
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85");
+  background-position: center 48%;
+}
+
+.nourish-meal-card {
+  background-image:
+    url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=85");
+  background-position: center 48%;
+}
+
+.nourish-photo-content {
+  position: absolute;
+  left: 17px;
+  bottom: 17px;
+  z-index: 1;
+}
+
+.nourish-photo-content h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.nourish-photo-content p {
+  color: #ddd;
+  font-size: 10px;
+}
+
+.nourish-footer {
+  border-top: 1px solid rgba(255,255,255,.10);
+  margin-top: 28px;
+  padding-top: 19px;
+  text-align: center;
+  color: #656765;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
 /* PROFILE PICTURE */
 
 .profile-identity {
@@ -718,6 +1025,22 @@ header {
   .motion-closing-thought h2 {
     font-size: 17px;
   }
+
+  .nourish-active {
+    padding-bottom: 65px;
+  }
+
+  .nourish-hero {
+    height: 190px;
+  }
+
+  .nourish-calories {
+    font-size: 31px;
+  }
+
+  .nourish-result-value {
+    font-size: 12px;
+  }
 }
 </style>
 </head>
@@ -747,8 +1070,6 @@ header {
 
   <main id="homeScreen">
 
-    <!-- MUSIC PLAYER -->
-
     <section class="music">
       <img id="musicImage"
         src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
@@ -766,8 +1087,6 @@ header {
       </div>
     </section>
 
-    <!-- THOUGHT -->
-
     <section class="quote-section">
       <div class="quote-label">A THOUGHT TO CARRY</div>
       <p class="quote">
@@ -775,8 +1094,6 @@ header {
       </p>
       <div class="quote-note">Progress is built in the ordinary moments.</div>
     </section>
-
-    <!-- FOUNDATIONS -->
 
     <section>
       <div class="foundation-head">
@@ -828,8 +1145,6 @@ header {
 
       </div>
     </section>
-
-    <!-- TODAY'S RHYTHM -->
 
     <section class="today">
       <div class="today-top">
@@ -960,8 +1275,8 @@ const screens = {
   },
 
   nourish: {
-    title: "NOURISH",
-    description: "Fuel your growth. Discover nourishment, recipes, and better eating habits."
+    title: "Nourish",
+    description: "Eat well. Live well."
   },
 
   fortune: {
@@ -984,7 +1299,15 @@ function openScreen(name) {
 
   home.style.display = "none";
   internal.classList.add("active");
-  internal.classList.toggle("motion-active", name === "motion");
+  internal.classList.remove("motion-active", "nourish-active");
+
+  if (name === "motion") {
+    internal.classList.add("motion-active");
+  }
+
+  if (name === "nourish") {
+    internal.classList.add("nourish-active");
+  }
 
   if (name === "profile") {
 
@@ -1046,8 +1369,6 @@ function openScreen(name) {
         Build strength. Find your rhythm.
       </p>
 
-      <!-- MOTION HERO -->
-
       <section class="motion-hero">
         <div class="motion-hero-content">
           <div class="motion-eyebrow">YOUR FITNESS JOURNEY</div>
@@ -1055,8 +1376,6 @@ function openScreen(name) {
           <p>Every session brings you closer to your goals.</p>
         </div>
       </section>
-
-      <!-- ACTIVITY HISTORY -->
 
       <section class="motion-section">
 
@@ -1112,8 +1431,6 @@ function openScreen(name) {
         </div>
       </section>
 
-      <!-- WORKOUTS AND WORKOUT PLANS -->
-
       <section class="motion-space">
 
         <div class="motion-eyebrow">YOUR MOTION SPACE</div>
@@ -1136,8 +1453,6 @@ function openScreen(name) {
 
       </section>
 
-      <!-- CLOSING THOUGHT -->
-
       <section class="motion-closing-thought">
         <div class="motion-eyebrow">A THOUGHT TO CARRY</div>
 
@@ -1148,6 +1463,156 @@ function openScreen(name) {
 
         <p>Keep moving. Keep becoming.</p>
       </section>
+
+    `;
+
+  } else if (name === "nourish") {
+
+    screenTop.style.display = "flex";
+    title.textContent = "Nourish";
+
+    content.innerHTML = `
+
+      <p class="nourish-subtitle">
+        Eat well. Live well.
+      </p>
+
+      <!-- NOURISH HERO -->
+
+      <section class="nourish-hero">
+        <div class="nourish-hero-content">
+          <div class="nourish-eyebrow">A BETTER WAY TO EAT</div>
+          <h2>Fuel your body.<br>Enjoy every bite.</h2>
+          <p>Simple meals. Real ingredients. Everyday nourishment.</p>
+        </div>
+      </section>
+
+      <!-- TODAY'S NUTRITION -->
+
+      <section class="nourish-section">
+
+        <h2 class="nourish-section-heading">Today's Nutrition</h2>
+
+        <div class="nourish-card">
+
+          <div class="nourish-nutrition-top">
+            <div>
+              <div class="nourish-nutrition-label">
+                CALORIES CONSUMED
+              </div>
+              <div class="nourish-calories">1,250</div>
+            </div>
+
+            <div class="nourish-calories-unit">
+              of 2,000 kcal
+            </div>
+          </div>
+
+          <div class="nourish-divider"></div>
+
+          <div class="nourish-macro-grid">
+
+            <div class="nourish-macro-item">
+              <div class="nourish-macro-value">65g</div>
+              <div class="nourish-macro-name">PROTEIN</div>
+            </div>
+
+            <div class="nourish-macro-item">
+              <div class="nourish-macro-value">140g</div>
+              <div class="nourish-macro-name">CARBS</div>
+            </div>
+
+            <div class="nourish-macro-item">
+              <div class="nourish-macro-value">42g</div>
+              <div class="nourish-macro-name">FAT</div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="nourish-log-button">
+          + &nbsp; Log Food
+        </div>
+
+        <!-- QUICK FOOD CALCULATOR -->
+
+        <div class="nourish-calculator">
+
+          <div class="nourish-calculator-title">
+            Quick Food Calculator
+          </div>
+
+          <div class="nourish-calculator-subtitle">
+            Check the nutrition of your food.
+          </div>
+
+          <div class="nourish-field-row">
+            <div class="nourish-field nourish-food-field">
+              Food name
+            </div>
+
+            <div class="nourish-field nourish-weight-field">
+              Weight (kg)
+            </div>
+          </div>
+
+          <div class="nourish-results">
+
+            <div class="nourish-result">
+              <div class="nourish-result-value">330</div>
+              <div class="nourish-result-label">CALORIES</div>
+            </div>
+
+            <div class="nourish-result">
+              <div class="nourish-result-value">62g</div>
+              <div class="nourish-result-label">PROTEIN</div>
+            </div>
+
+            <div class="nourish-result">
+              <div class="nourish-result-value">0g</div>
+              <div class="nourish-result-label">CARBS</div>
+            </div>
+
+            <div class="nourish-result">
+              <div class="nourish-result-value">7.2g</div>
+              <div class="nourish-result-label">FAT</div>
+            </div>
+
+          </div>
+
+          <div class="nourish-calculator-hint">
+            Nutrition values will appear after entering food and weight.
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- EXPLORE -->
+
+      <section class="nourish-explore">
+
+        <h2 class="nourish-section-heading">Explore</h2>
+
+        <div class="nourish-photo-card nourish-recipe-card">
+          <div class="nourish-photo-content">
+            <h3>Recipes</h3>
+            <p>Discover healthy meals made simple.</p>
+          </div>
+        </div>
+
+        <div class="nourish-photo-card nourish-meal-card">
+          <div class="nourish-photo-content">
+            <h3>Meal Planning</h3>
+            <p>Build a routine around your meals.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="nourish-footer">
+        ASCΞND
+      </footer>
 
     `;
 
@@ -1201,6 +1666,7 @@ function goHome() {
   const internal = document.getElementById("internalScreen");
   internal.classList.remove("active");
   internal.classList.remove("motion-active");
+  internal.classList.remove("nourish-active");
 
   document.getElementById("screenTop").style.display = "flex";
 
