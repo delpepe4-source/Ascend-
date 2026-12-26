@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASCEND — Profile</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #111310;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-screen {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    padding: 30px 27px 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #c7d5b9;
+}
+
+.close {
+    border: none;
+    background: transparent;
+    color: #f5f5ef;
+    font-size: 30px;
+    font-weight: 300;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* PROFILE PHOTO */
+
+.profile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 75px;
+    margin-bottom: 55px;
+}
+
+.photo-circle {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    background: #252a23;
+    border: 1px solid #555f4e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.photo-circle svg {
+    width: 48px;
+    height: 48px;
+    stroke: #dce5d3;
+    opacity: 0.9;
+}
+
+.user-name {
+    margin-top: 19px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+/* MENU */
+
+.menu {
+    width: 100%;
+}
+
+.menu-item {
+    width: 100%;
+    min-height: 69px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #34382f;
+    cursor: pointer;
+    background: transparent;
+    transition: background 0.2s ease;
+}
+
+.menu-item:first-child {
+    border-top: 1px solid #34382f;
+}
+
+.menu-item:hover {
+    background: rgba(255,255,255,0.035);
+}
+
+.menu-label {
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    color: #f5f5f0;
+}
+
+.arrow {
+    color: #c6d2ba;
+    font-size: 23px;
+    font-weight: 300;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: auto;
+    padding-top: 55px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #c2c9b9;
+}
+
+/* SMALL SCREENS */
+
+@media (max-height: 700px) {
+    .profile-content {
+        margin-top: 45px;
+        margin-bottom: 35px;
+    }
+
+    .menu-item {
+        min-height: 60px;
+    }
+
+    .footer {
+        padding-top: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="profile-screen">
+
+    <header class="header">
+        <div class="logo">ASC<span>Ξ</span>ND</div>
+        <button class="close" onclick="history.back()" aria-label="Close">×</button>
+    </header>
+
+    <section class="profile-content">
+
+        <div class="photo-circle">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke-width="1.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+            </svg>
+        </div>
+
+        <div class="user-name">Your Name</div>
+
+    </section>
+
+    <nav class="menu">
+
+        <div class="menu-item" onclick="openPage('About Me')">
+            <span class="menu-label">About Me</span>
+            <span class="arrow">›</span>
+        </div>
+
+        <div class="menu-item" onclick="openPage('Home')">
+            <span class="menu-label">Home</span>
+            <span class="arrow">›</span>
+        </div>
+
+        <div class="menu-item" onclick="openPage('Notifications')">
+            <span class="menu-label">Notifications</span>
+            <span class="arrow">›</span>
+        </div>
+
+        <div class="menu-item" onclick="openPage('General Settings')">
+            <span class="menu-label">General Settings</span>
+            <span class="arrow">›</span>
+        </div>
+
+        <div class="menu-item" onclick="openPage('About ASCEND')">
+            <span class="menu-label">About ASCEND</span>
+            <span class="arrow">›</span>
+        </div>
+
+    </nav>
+
+    <footer class="footer">
+        PERSONAL GROWTH SYSTEM
+    </footer>
+
+</main>
+
+<script>
+function openPage(page) {
+    alert('Next screen to design: ' + page);
+}
+</script>
+
+</body>
+</html>
