@@ -1,52 +1,821 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101211">
+<title>ASCEND — Personal Growth System</title>
 
-  <meta name="theme-color" content="#101211">
-  <meta name="description"
-        content="ASCEND — Personal Growth System">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <title>ASCEND — Personal Growth System</title>
+<style>
+:root {
+  --bg: #101211;
+  --surface: #191d1a;
+  --ivory: #f5f4ee;
+  --muted: #c4c7c0;
+  --green: #758c78;
+  --line: rgba(255,255,255,.12);
+}
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
 
-  <!-- Application styles -->
-  <link rel="stylesheet" href="styles/global.css">
-  <link rel="stylesheet" href="styles/components.css">
-  <link rel="stylesheet" href="styles/home.css">
+button {
+  font: inherit;
+}
 
+.page {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+  padding: 28px 22px 50px;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wordmark {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.wordmark span {
+  color: #a7b5a8;
+}
+
+.descriptor {
+  font-size: 9px;
+  letter-spacing: 2.4px;
+  color: #b6b9b2;
+  font-weight: 500;
+}
+
+.profile {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ivory);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* MUSIC PLAYER */
+
+.music {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  border-radius: 5px;
+  margin-bottom: 25px;
+  background: #222;
+}
+
+.music img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .88;
+  display: block;
+  transition: opacity .35s ease;
+}
+
+.music::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(9,12,10,.92) 0%,
+    rgba(9,12,10,.15) 70%,
+    rgba(9,12,10,.08) 100%
+  );
+  pointer-events: none;
+}
+
+.music-content {
+  position: absolute;
+  z-index: 2;
+  bottom: 23px;
+  left: 22px;
+  right: 22px;
+}
+
+.track {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -.5px;
+  color: #fff;
+}
+
+.artist {
+  color: #e0e2dc;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.music-controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.music-controls .play {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  font-size: 15px;
+}
+
+/* THOUGHT */
+
+.quote-section {
+  padding: 8px 3px 30px;
+}
+
+.quote-label {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: #aeb5ab;
+  font-weight: 600;
+  margin-bottom: 13px;
+}
+
+.quote {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 23px;
+  line-height: 1.55;
+  font-weight: 300;
+  letter-spacing: -.4px;
+  color: #f5f4ee;
+}
+
+.quote-note {
+  margin-top: 12px;
+  color: #c0c4bb;
+  font-size: 12px;
+}
+
+/* FOUNDATIONS */
+
+.foundation-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 17px;
+}
+
+.foundation-head h2,
+.today h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -.5px;
+  color: #f5f4ee;
+}
+
+.foundation-head span {
+  color: #b6b9b2;
+  font-size: 11px;
+}
+
+.foundation-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.module {
+  height: 185px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #242824;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+
+.module img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .83;
+  transition: transform .5s ease;
+}
+
+.module:active img {
+  transform: scale(1.04);
+}
+
+.module::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(8,11,9,.9) 0%,
+    rgba(8,11,9,.08) 75%
+  );
+  pointer-events: none;
+}
+
+.module-content {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  left: 15px;
+}
+
+.module h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #fff;
+}
+
+.module p {
+  font-size: 11px;
+  color: #e0e2dc;
+  margin-top: 4px;
+}
+
+/* TODAY'S RHYTHM */
+
+.today {
+  margin-top: 34px;
+}
+
+.today-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.today-top span {
+  color: #b6b9b2;
+  font-size: 11px;
+}
+
+.schedule {
+  border-top: 1px solid var(--line);
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  padding: 17px 4px;
+  border-bottom: 1px solid var(--line);
+  gap: 17px;
+}
+
+.schedule-time {
+  font-size: 11px;
+  color: #b6b9b2;
+  width: 55px;
+  flex-shrink: 0;
+}
+
+.schedule-info {
+  flex: 1;
+}
+
+.schedule-info h3 {
+  font-size: 13px;
+  font-weight: 500;
+  color: #f0f0e9;
+}
+
+.schedule-info p {
+  font-size: 11px;
+  color: #aeb3aa;
+  margin-top: 4px;
+}
+
+.schedule-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* INTERNAL SCREENS */
+
+.internal-screen {
+  display: none;
+  min-height: 70vh;
+}
+
+.internal-screen.active {
+  display: block;
+}
+
+.screen-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.back-button {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  color: var(--ivory);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.screen-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.screen-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* PROFILE PICTURE */
+
+.profile-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 0 24px;
+}
+
+.profile-avatar {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  background: #222923;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.profile-avatar svg {
+  width: 46px;
+  height: 46px;
+  color: #a7b5a8;
+}
+
+.profile-name {
+  margin-top: 17px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: .3px;
+  color: var(--ivory);
+}
+
+/* PROFILE MENU */
+
+.profile-menu {
+  margin-top: 5px;
+}
+
+.profile-menu button {
+  width: 100%;
+  background: transparent;
+  color: var(--ivory);
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 20px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-menu span {
+  color: #aeb5ab;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 380px) {
+  .page {
+    padding: 23px 16px 40px;
+  }
+
+  .music {
+    height: 290px;
+  }
+
+  .module {
+    height: 165px;
+  }
+
+  .quote {
+    font-size: 21px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- ASCEND APPLICATION -->
-  <div id="app">
+<div class="page">
 
-    <!-- Main application screen -->
-    <main id="screen-container">
+  <!-- HEADER -->
 
-      <!-- Home and other modules load here -->
+  <header>
+    <div class="brand">
+      <div class="wordmark">ASC<span>Ξ</span>ND</div>
+      <div class="descriptor">PERSONAL GROWTH SYSTEM</div>
+    </div>
 
-    </main>
+    <button class="profile" onclick="openScreen('profile')" aria-label="Open Profile">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.4">
+        <circle cx="12" cy="8" r="3.5"/>
+        <path d="M5 21c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"/>
+      </svg>
+    </button>
+  </header>
 
-    <!-- Profile and other panels load here -->
-    <div id="overlay-container"></div>
+  <!-- HOME SCREEN -->
 
-  </div>
+  <main id="homeScreen">
 
-  <!-- Application controller -->
-  <script type="module" src="scripts/app.js"></script>
+    <!-- MUSIC PLAYER -->
+
+    <section class="music">
+      <img id="musicImage"
+        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+        alt="Atmospheric landscape">
+
+      <div class="music-content">
+        <div class="track" id="trackTitle">The Quiet Within</div>
+        <div class="artist" id="trackArtist">A moment to slow down</div>
+
+        <div class="music-controls">
+          <button onclick="previousTrack()" aria-label="Previous track">‹</button>
+          <button class="play" id="playButton" onclick="togglePlay()" aria-label="Play">▶</button>
+          <button onclick="nextTrack()" aria-label="Next track">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- THOUGHT -->
+
+    <section class="quote-section">
+      <div class="quote-label">A THOUGHT TO CARRY</div>
+      <p class="quote">
+        "Small steps every day lead to remarkable places."
+      </p>
+      <div class="quote-note">Progress is built in the ordinary moments.</div>
+    </section>
+
+    <!-- FOUNDATIONS -->
+
+    <section>
+      <div class="foundation-head">
+        <h2>Your foundations</h2>
+        <span>EXPLORE</span>
+      </div>
+
+      <div class="foundation-grid">
+
+        <button class="module" onclick="openScreen('motion')">
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=85"
+            alt="Training">
+          <div class="module-content">
+            <h3>MOTION</h3>
+            <p>Strength in movement</p>
+          </div>
+        </button>
+
+        <button class="module" onclick="openScreen('nourish')">
+          <img
+            src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=85"
+            alt="Healthy food">
+          <div class="module-content">
+            <h3>NOURISH</h3>
+            <p>Fuel your growth</p>
+          </div>
+        </button>
+
+        <button class="module" onclick="openScreen('fortune')">
+          <img
+            src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=85"
+            alt="Finance">
+          <div class="module-content">
+            <h3>FORTUNE</h3>
+            <p>Build your prosperity</p>
+          </div>
+        </button>
+
+        <button class="module" onclick="openScreen('rhythm')">
+          <img
+            src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=85"
+            alt="Planning">
+          <div class="module-content">
+            <h3>RHYTHM</h3>
+            <p>Make room for what matters</p>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- TODAY'S RHYTHM -->
+
+    <section class="today">
+      <div class="today-top">
+        <h2>Today's rhythm</h2>
+        <span>YOUR DAY</span>
+      </div>
+
+      <div class="schedule">
+
+        <div class="schedule-item">
+          <div class="schedule-time">07:00 AM</div>
+          <div class="schedule-info">
+            <h3>Morning movement</h3>
+            <p>Start with intention</p>
+          </div>
+          <div class="schedule-dot"></div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-time">12:00 PM</div>
+          <div class="schedule-info">
+            <h3>Lunch & nourishment</h3>
+            <p>Give your body what it needs</p>
+          </div>
+          <div class="schedule-dot"></div>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-time">06:00 PM</div>
+          <div class="schedule-info">
+            <h3>Personal time</h3>
+            <p>Invest in your own growth</p>
+          </div>
+          <div class="schedule-dot"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INTERNAL SCREENS -->
+
+  <section id="internalScreen" class="internal-screen">
+
+    <div class="screen-top" id="screenTop">
+      <button class="back-button" onclick="goHome()" aria-label="Back">‹</button>
+      <h1 class="screen-title" id="screenTitle"></h1>
+    </div>
+
+    <div id="screenContent"></div>
+
+  </section>
+
+</div>
+
+<script>
+
+/* MUSIC PLAYER */
+
+const tracks = [
+  {
+    title: "The Quiet Within",
+    artist: "A moment to slow down",
+    image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    title: "Into the Open",
+    artist: "Find your own direction",
+    image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"
+  },
+  {
+    title: "Beyond the Horizon",
+    artist: "Keep moving forward",
+    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+  }
+];
+
+let currentTrack = 0;
+let playing = false;
+
+function renderTrack() {
+  const track = tracks[currentTrack];
+
+  const image = document.getElementById("musicImage");
+  image.style.opacity = "0.2";
+
+  document.getElementById("trackTitle").textContent = track.title;
+  document.getElementById("trackArtist").textContent = track.artist;
+
+  const newImage = new Image();
+
+  newImage.onload = function() {
+    image.src = track.image;
+    image.style.opacity = "0.88";
+  };
+
+  newImage.onerror = function() {
+    image.style.opacity = "0.88";
+  };
+
+  newImage.src = track.image;
+}
+
+function nextTrack() {
+  currentTrack = (currentTrack + 1) % tracks.length;
+  renderTrack();
+}
+
+function previousTrack() {
+  currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
+  renderTrack();
+}
+
+function togglePlay() {
+  playing = !playing;
+
+  document.getElementById("playButton").textContent =
+    playing ? "Ⅱ" : "▶";
+}
+
+/* INTERNAL NAVIGATION */
+
+const screens = {
+  motion: {
+    title: "MOTION",
+    description: "Strength in movement. Build your physical capabilities, one step at a time."
+  },
+
+  nourish: {
+    title: "NOURISH",
+    description: "Fuel your growth. Discover nourishment, recipes, and better eating habits."
+  },
+
+  fortune: {
+    title: "FORTUNE",
+    description: "Build your prosperity. Develop awareness and control over your finances."
+  },
+
+  rhythm: {
+    title: "RHYTHM",
+    description: "Make room for what matters. Organize your routines, plans, and everyday life."
+  }
+};
+
+function openScreen(name) {
+  const home = document.getElementById("homeScreen");
+  const internal = document.getElementById("internalScreen");
+  const title = document.getElementById("screenTitle");
+  const content = document.getElementById("screenContent");
+  const screenTop = document.getElementById("screenTop");
+
+  home.style.display = "none";
+  internal.classList.add("active");
+
+  if (name === "profile") {
+
+    /* Hide the PROFILE heading and its top bar */
+    screenTop.style.display = "none";
+
+    content.innerHTML = `
+      <div class="profile-identity">
+
+        <div class="profile-avatar">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.2">
+            <circle cx="12" cy="8" r="3.5"/>
+            <path d="M5 21c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"/>
+          </svg>
+        </div>
+
+        <div class="profile-name">Your Name</div>
+
+      </div>
+
+      <div class="profile-menu">
+        <button onclick="openAboutMe()">
+          About Me <span>›</span>
+        </button>
+        <button onclick="goHome()">
+          Home <span>›</span>
+        </button>
+        <button>
+          Notifications <span>›</span>
+        </button>
+        <button>
+          General Settings <span>›</span>
+        </button>
+        <button>
+          About ASCEND <span>›</span>
+        </button>
+      </div>
+    `;
+
+  } else if (name === "about") {
+
+    screenTop.style.display = "flex";
+    title.textContent = "ABOUT ME";
+
+    content.innerHTML = `
+      <p class="screen-description">
+        Your personal identity and journey.
+      </p>
+    `;
+
+  } else {
+
+    screenTop.style.display = "flex";
+
+    const screen = screens[name];
+
+    if (!screen) return;
+
+    title.textContent = screen.title;
+
+    content.innerHTML = `
+      <p class="screen-description">
+        ${screen.description}
+      </p>
+    `;
+  }
+
+  window.scrollTo(0, 0);
+}
+
+function openAboutMe() {
+  openScreen("about");
+}
+
+function goHome() {
+  document.getElementById("homeScreen").style.display = "block";
+  document.getElementById("internalScreen").classList.remove("active");
+
+  document.getElementById("screenTop").style.display = "flex";
+
+  window.scrollTo(0, 0);
+}
+
+</script>
 
 </body>
 </html>
