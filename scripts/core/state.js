@@ -1,173 +1,283 @@
 
 /* =========================================
-   ASCEND — CORE STATE
-   Central application state management
+   ASCEND — APPLICATION STATE
+   File: scripts/core/state.js
 ========================================= */
 
-const AppState = {
+/* -----------------------------------------
+   DEFAULT STATE
+----------------------------------------- */
 
-  // APPLICATION
-  application: {
-    currentScreen: "home",
-    isInitialized: false
-  },
+function createDefaultState() {
+    return {
+        application: {
+            currentScreen: "home",
+            isInitialized: false
+        },
 
-  // USER PROFILE
-  user: {
-    name: "",
-    photo: "",
-    bio: ""
-  },
+        user: {
+            name: "",
+            photo: "",
+            bio: ""
+        },
 
-  // MOTION
-  motion: {
-    activities: [],
-    workouts: [],
-    workoutPlans: []
-  },
+        motion: {
+            activities: [],
+            workouts: [],
+            workoutPlans: []
+        },
 
-  // NOURISH
-  nourish: {
-    meals: [],
-    recipes: [],
-    nutritionGoals: {
-      calories: 0,
-      protein: 0,
-      carbohydrates: 0,
-      fats: 0
+        nourish: {
+            meals: [],
+            recipes: [],
+            nutritionGoals: {
+                calories: 0,
+                protein: 0,
+                carbohydrates: 0,
+                fats: 0
+            }
+        },
+
+        fortune: {
+            balance: 0,
+            transactions: [],
+            savingsGoals: [],
+            budget: {}
+        },
+
+        rhythm: {
+            schedule: [],
+            upcoming: [],
+            selectedDate: null
+        }
+    };
+}
+
+
+/* -----------------------------------------
+   SHARED APPLICATION STATE
+----------------------------------------- */
+
+const AppState = createDefaultState();
+
+
+/* -----------------------------------------
+   INTERNAL HELPERS
+----------------------------------------- */
+
+function isPlainObject(value) {
+    return (
+        value !== null &&
+        typeof value === "object" &&
+        !Array.isArray(value)
+    );
+}
+
+
+function matchesStateType(expected, value) {
+    if (Array.isArray(expected)) {
+        return Array.isArray(value);
     }
-  },
 
-  // FORTUNE
-  fortune: {
-    balance: 0,
-    transactions: [],
-    savingsGoals: [],
-    budget: {}
-  },
+    if (isPlainObject(expected)) {
+        return isPlainObject(value);
+    }
 
-  // RHYTHM
-  rhythm: {
-    schedule: [],
-    upcoming: [],
-    selectedDate: null
-  }
+    if (expected === null) {
+        return value === null;
+    }
 
-};
+    return typeof value === typeof expected;
+}
 
 
-/* =========================================
+function cloneStateValue(value) {
+    if (Array.isArray(value)) {
+        return value.map(item => cloneStateValue(item));
+    }
+
+    if (isPlainObject(value)) {
+        const result = {};
+
+        Object.keys(value).forEach(key => {
+            result[key] = cloneStateValue(value[key]);
+        });
+
+        return result;
+    }
+
+    return value;
+}
+
+
+/* -----------------------------------------
    GET STATE
-========================================= */
+----------------------------------------- */
 
 function getState(section) {
+    if (section === undefined) {
+        return AppState;
+    }
 
-  if (!section) {
-    return AppState;
-  }
+    if (!Object.prototype.hasOwnProperty.call(AppState, section)) {
+        console.error(`AppState: Unknown section "${section}".`);
+        return undefined;
+    }
 
-  if (!Object.prototype.hasOwnProperty.call(AppState, section)) {
-    console.warn(`ASCEND: Unknown section "${section}"`);
-    return undefined;
-  }
-
-  return AppState[section];
-
+    return AppState[section];
 }
 
 
-/* =========================================
-   SET STATE
-========================================= */
+/* -----------------------------------------
+   SET STATE PROPERTY
+----------------------------------------- */
 
 function setState(section, property, value) {
+    if (!Object.prototype.hasOwnProperty.call(AppState, section)) {
+        console.error(`AppState: Unknown section "${section}".`);
+        return false;
+    }
 
-  if (
-    !Object.prototype.hasOwnProperty.call(AppState, section) ||
-    typeof AppState[section] !== "object" ||
-    AppState[section] === null ||
-    !Object.prototype.hasOwnProperty.call(AppState[section], property)
-  ) {
-    console.warn(`ASCEND: Invalid state property "${section}.${property}"`);
-    return false;
-  }
+    const sectionState = AppState[section];
 
-  AppState[section][property] = value;
+    if (!Object.prototype.hasOwnProperty.call(sectionState, property)) {
+        console.error(
+            `AppState: Unknown property "${property}" in "${section}".`
+        );
+        return false;
+    }
 
-  if (typeof emitEvent === "function") {
-    emitEvent("state:changed", {
-      section,
-      property,
-      value
-    });
-  }
+    const expectedValue = sectionState[property];
 
-  return true;
+    if (!matchesStateType(expectedValue, value)) {
+        console.error(
+            `AppState: Invalid value type for "${section}.${property}".`
+        );
+        return false;
+    }
 
+    sectionState[property] = value;
+
+    if (typeof emitEvent === "function") {
+        emitEvent("state:changed", {
+            section,
+            property,
+            value
+        });
+    }
+
+    return true;
 }
 
 
-/* =========================================
-   UPDATE STATE
-========================================= */
+/* -----------------------------------------
+   UPDATE MULTIPLE PROPERTIES
+----------------------------------------- */
 
 function updateState(section, updates) {
+    if (!Object.prototype.hasOwnProperty.call(AppState, section)) {
+        console.error(`AppState: Unknown section "${section}".`);
+        return false;
+    }
 
-  if (
-    !Object.prototype.hasOwnProperty.call(AppState, section) ||
-    typeof AppState[section] !== "object" ||
-    AppState[section] === null ||
-    !updates ||
-    typeof updates !== "object" ||
-    Array.isArray(updates)
-  ) {
-    console.warn(`ASCEND: Cannot update section "${section}"`);
-    return false;
-  }
+    if (!isPlainObject(updates)) {
+        console.error("AppState: Updates must be an object.");
+        return false;
+    }
 
-  const invalidProperty = Object.keys(updates).find(
-    property => !Object.prototype.hasOwnProperty.call(AppState[section], property)
-  );
+    const sectionState = AppState[section];
+    const properties = Object.keys(updates);
 
-  if (invalidProperty) {
-    console.warn(`ASCEND: Unknown property "${section}.${invalidProperty}"`);
-    return false;
-  }
+    // Validate every property before changing anything.
+    for (const property of properties) {
+        if (!Object.prototype.hasOwnProperty.call(sectionState, property)) {
+            console.error(
+                `AppState: Unknown property "${property}" in "${section}".`
+            );
+            return false;
+        }
 
-  Object.assign(AppState[section], updates);
+        if (!matchesStateType(sectionState[property], updates[property])) {
+            console.error(
+                `AppState: Invalid value type for "${section}.${property}".`
+            );
+            return false;
+        }
+    }
 
-  if (typeof emitEvent === "function") {
-    emitEvent("state:changed", {
-      section,
-      updates
-    });
-  }
+    Object.assign(sectionState, updates);
 
-  return true;
+    if (typeof emitEvent === "function") {
+        emitEvent("state:changed", {
+            section,
+            updates
+        });
+    }
 
+    return true;
 }
 
 
-/* =========================================
+/* -----------------------------------------
    RESET STATE
-========================================= */
+----------------------------------------- */
 
 function resetState() {
+    const defaults = createDefaultState();
 
-  AppState.application.currentScreen = "home";
-  AppState.application.isInitialized = false;
+    function restoreObject(target, source) {
+        Object.keys(target).forEach(key => {
+            if (!Object.prototype.hasOwnProperty.call(source, key)) {
+                delete target[key];
+            }
+        });
 
+        Object.keys(source).forEach(key => {
+            const defaultValue = source[key];
+            const currentValue = target[key];
+
+            if (
+                isPlainObject(defaultValue) &&
+                isPlainObject(currentValue)
+            ) {
+                restoreObject(currentValue, defaultValue);
+            } else if (
+                Array.isArray(defaultValue) &&
+                Array.isArray(currentValue)
+            ) {
+                currentValue.splice(
+                    0,
+                    currentValue.length,
+                    ...cloneStateValue(defaultValue)
+                );
+            } else {
+                target[key] = cloneStateValue(defaultValue);
+            }
+        });
+    }
+
+    Object.keys(defaults).forEach(section => {
+        restoreObject(AppState[section], defaults[section]);
+
+        if (typeof emitEvent === "function") {
+            emitEvent("state:changed", {
+                section,
+                updates: AppState[section],
+                reset: true
+            });
+        }
+    });
+
+    return true;
 }
 
 
-/* =========================================
+/* -----------------------------------------
    INITIALIZE STATE
-========================================= */
+----------------------------------------- */
 
 function initializeState() {
+    AppState.application.isInitialized = true;
 
-  AppState.application.isInitialized = true;
-
-  console.log("ASCEND: State initialized.");
-
+    return true;
 }
