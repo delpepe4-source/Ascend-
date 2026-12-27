@@ -1,9 +1,10 @@
+
 /* ========================================
    ASCEND - EXERCISE CATEGORY MAP
    Explicit exercise classification
 ======================================== */
 
-window.ExerciseCategoryMap = (() => {
+const ExerciseCategoryMap = (() => {
 
     const categories = {
         fullBody: {
@@ -46,9 +47,7 @@ window.ExerciseCategoryMap = (() => {
         });
     }
 
-    /* =====================================
-       FULL BODY
-    ===================================== */
+    /* FULL BODY */
 
     assign("fullBody", `
         bear-crawl
@@ -70,9 +69,7 @@ window.ExerciseCategoryMap = (() => {
         muscle-up
     `);
 
-    /* =====================================
-       UPPER BODY
-    ===================================== */
+    /* UPPER BODY */
 
     assign("upperBody", `
         alternating-dumbbell-curl
@@ -220,9 +217,7 @@ window.ExerciseCategoryMap = (() => {
         zottman-curl
     `);
 
-    /* =====================================
-       LOWER BODY
-    ===================================== */
+    /* LOWER BODY */
 
     assign("lowerBody", `
         band-deadlift
@@ -335,9 +330,7 @@ window.ExerciseCategoryMap = (() => {
         zercher-squat
     `);
 
-    /* =====================================
-       CORE
-    ===================================== */
+    /* CORE */
 
     assign("core", `
         ab-wheel-rollout
@@ -397,9 +390,7 @@ window.ExerciseCategoryMap = (() => {
         windshield-wipers
     `);
 
-    /* =====================================
-       FLEXIBILITY & MOBILITY
-    ===================================== */
+    /* FLEXIBILITY & MOBILITY */
 
     assign("flexibility", `
         adductor-rock-backs
@@ -446,9 +437,7 @@ window.ExerciseCategoryMap = (() => {
         wall-slides
     `);
 
-    /* =====================================
-       CONDITIONING
-    ===================================== */
+    /* CONDITIONING */
 
     assign("conditioning", `
         air-bike
@@ -477,9 +466,7 @@ window.ExerciseCategoryMap = (() => {
         burpees
     `);
 
-    /* =====================================
-       WARM-UP / ACTIVATION
-    ===================================== */
+    /* WARM-UP / ACTIVATION */
 
     const warmUps = [
         "ankle-circles",
@@ -500,9 +487,7 @@ window.ExerciseCategoryMap = (() => {
         "wall-slides"
     ];
 
-    /* =====================================
-       LOOKUP
-    ===================================== */
+    /* LOOKUP */
 
     function getCategory(id) {
         return assignments[id] || null;
@@ -552,3 +537,7 @@ window.ExerciseCategoryMap = (() => {
     };
 
 })();
+
+/* GLOBAL EXPORT */
+
+window.ExerciseCategoryMap = ExerciseCategoryMap;
