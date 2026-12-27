@@ -1551,3 +1551,60 @@ button.workout-category-card:focus-visible {
     gap:11px;
   }
 }
+
+/* ========================================
+   ASCEND - EXERCISE BROWSER ENTRY
+======================================== */
+
+.workout-browser-entry {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:17px;
+  margin:5px 0 22px;
+  text-align:left;
+  background:#202622;
+  border:1px solid rgba(160,179,159,.18);
+  border-radius:5px;
+  color:#fff;
+  cursor:pointer;
+  transition:background .2s ease, border-color .2s ease;
+}
+
+.workout-browser-entry:active {
+  background:#29332c;
+}
+
+.workout-browser-content {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+
+.workout-browser-eyebrow {
+  color:#a0b39f;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:1.4px;
+}
+
+.workout-browser-title {
+  font-family:'Montserrat',sans-serif;
+  font-size:15px;
+  font-weight:500;
+}
+
+.workout-browser-description {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+}
+
+.workout-browser-arrow {
+  color:#a0b39f;
+  font-size:23px;
+  flex-shrink:0;
+}
