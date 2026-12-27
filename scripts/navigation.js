@@ -120,10 +120,21 @@ const NavigationModule = (() => {
         );
 
         if (backButton) {
-            event.preventDefault();
-            goHome();
-            return;
-        }
+
+    event.preventDefault();
+
+    if (
+        currentScreen === "motion" &&
+        window.MotionModule &&
+        typeof window.MotionModule.handleBack === "function" &&
+        window.MotionModule.handleBack()
+    ) {
+        return;
+    }
+
+    goHome();
+    return;
+}
 
         const screenButton = event.target.closest("[data-screen]");
 
