@@ -1,4 +1,20 @@
 
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../assets/fonts/montserrat-variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../assets/fonts/dm-sans-variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --bg:#101211;
   --surface:#191d1a;
@@ -32,10 +48,8 @@ button {
   padding:28px 22px 50px;
 }
 
-/* RESPONSIVE FOUNDATION */
 @media (max-width:380px) {
   .page {
     padding:23px 16px 40px;
   }
 }
-
