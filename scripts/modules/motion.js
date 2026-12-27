@@ -959,28 +959,32 @@ async function renderWorkoutScreen() {
 
     function render() {
 
-        if (!isInitialized || !contentElement) {
-            return false;
-        }
-
-        internalElement.classList.add("motion-active");
-
-        if (currentView === "workouts") {
-
-            renderWorkoutScreen();
-
-        } else if (currentView === "exercise-list" && selectedCategory) {
-
-            renderCategoryExercises(selectedCategory.id);
-
-        } else {
-
-            renderMotionHome();
-
-        }
-
-        return true;
+    if (!isInitialized || !contentElement) {
+        return false;
     }
+
+    internalElement.classList.add("motion-active");
+
+    if (currentView === "workouts") {
+
+        renderWorkoutScreen();
+
+    } else if (currentView === "exercise-browser") {
+
+        renderExerciseBrowser();
+
+    } else if (currentView === "exercise-list" && selectedCategory) {
+
+        renderCategoryExercises(selectedCategory.id);
+
+    } else {
+
+        renderMotionHome();
+
+    }
+
+    return true;
+}
 
     /* ========================================
        MOTION INTERNAL BACK NAVIGATION
