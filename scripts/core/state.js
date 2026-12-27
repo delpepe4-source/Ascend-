@@ -6,11 +6,13 @@
 
 const AppState = {
 
-  // Application
-  currentScreen: "home",
-  isInitialized: false,
+  // APPLICATION
+  application: {
+    currentScreen: "home",
+    isInitialized: false
+  },
 
-  // User Profile
+  // USER PROFILE
   user: {
     name: "",
     photo: "",
@@ -64,6 +66,11 @@ function getState(section) {
     return AppState;
   }
 
+  if (!Object.prototype.hasOwnProperty.call(AppState, section)) {
+    console.warn(`ASCEND: Unknown section "${section}"`);
+    return undefined;
+  }
+
   return AppState[section];
 
 }
@@ -76,17 +83,12 @@ function getState(section) {
 function setState(section, property, value) {
 
   if (
-    !Object.prototype.hasOwnProperty.call(AppState, section)
-  ) {
-    console.warn(`ASCEND: Unknown section "${section}"`);
-    return false;
-  }
-
-  if (
+    !Object.prototype.hasOwnProperty.call(AppState, section) ||
     typeof AppState[section] !== "object" ||
-    AppState[section] === null
+    AppState[section] === null ||
+    !Object.prototype.hasOwnProperty.call(AppState[section], property)
   ) {
-    console.warn(`ASCEND: Invalid section "${section}"`);
+    console.warn(`ASCEND: Invalid state property "${section}.${property}"`);
     return false;
   }
 
@@ -123,6 +125,15 @@ function updateState(section, updates) {
     return false;
   }
 
+  const invalidProperty = Object.keys(updates).find(
+    property => !Object.prototype.hasOwnProperty.call(AppState[section], property)
+  );
+
+  if (invalidProperty) {
+    console.warn(`ASCEND: Unknown property "${section}.${invalidProperty}"`);
+    return false;
+  }
+
   Object.assign(AppState[section], updates);
 
   if (typeof emitEvent === "function") {
@@ -143,8 +154,8 @@ function updateState(section, updates) {
 
 function resetState() {
 
-  AppState.currentScreen = "home";
-  AppState.isInitialized = false;
+  AppState.application.currentScreen = "home";
+  AppState.application.isInitialized = false;
 
 }
 
@@ -155,9 +166,8 @@ function resetState() {
 
 function initializeState() {
 
-  AppState.isInitialized = true;
+  AppState.application.isInitialized = true;
 
   console.log("ASCEND: State initialized.");
 
 }
-
