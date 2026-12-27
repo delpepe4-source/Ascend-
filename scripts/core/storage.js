@@ -2,9 +2,42 @@
 /* =========================================
    ASCEND — CORE STORAGE
    Local data persistence
+   File: scripts/core/storage.js
 ========================================= */
 
 const STORAGE_PREFIX = "ascend_";
+
+
+/* =========================================
+   INTERNAL HELPERS
+========================================= */
+
+function isStoragePlainObject(value) {
+    return (
+        value !== null &&
+        typeof value === "object" &&
+        !Array.isArray(value)
+    );
+}
+
+
+function cloneStorageValue(value) {
+    if (Array.isArray(value)) {
+        return value.map(item => cloneStorageValue(item));
+    }
+
+    if (isStoragePlainObject(value)) {
+        const result = {};
+
+        Object.keys(value).forEach(key => {
+            result[key] = cloneStorageValue(value[key]);
+        });
+
+        return result;
+    }
+
+    return value;
+}
 
 
 /* =========================================
@@ -12,25 +45,20 @@ const STORAGE_PREFIX = "ascend_";
 ========================================= */
 
 function saveData(key, value) {
+    try {
+        const serializedData = JSON.stringify(value);
 
-  try {
+        localStorage.setItem(
+            STORAGE_PREFIX + key,
+            serializedData
+        );
 
-    const serializedData = JSON.stringify(value);
+        return true;
 
-    localStorage.setItem(
-      STORAGE_PREFIX + key,
-      serializedData
-    );
-
-    return true;
-
-  } catch (error) {
-
-    console.error("ASCEND: Failed to save data.", error);
-    return false;
-
-  }
-
+    } catch (error) {
+        console.error("ASCEND: Failed to save data.", error);
+        return false;
+    }
 }
 
 
@@ -39,26 +67,21 @@ function saveData(key, value) {
 ========================================= */
 
 function loadData(key, defaultValue = null) {
+    try {
+        const storedData = localStorage.getItem(
+            STORAGE_PREFIX + key
+        );
 
-  try {
+        if (storedData === null) {
+            return defaultValue;
+        }
 
-    const storedData = localStorage.getItem(
-      STORAGE_PREFIX + key
-    );
+        return JSON.parse(storedData);
 
-    if (storedData === null) {
-      return defaultValue;
+    } catch (error) {
+        console.error("ASCEND: Failed to load data.", error);
+        return defaultValue;
     }
-
-    return JSON.parse(storedData);
-
-  } catch (error) {
-
-    console.error("ASCEND: Failed to load data.", error);
-    return defaultValue;
-
-  }
-
 }
 
 
@@ -67,22 +90,17 @@ function loadData(key, defaultValue = null) {
 ========================================= */
 
 function removeData(key) {
+    try {
+        localStorage.removeItem(
+            STORAGE_PREFIX + key
+        );
 
-  try {
+        return true;
 
-    localStorage.removeItem(
-      STORAGE_PREFIX + key
-    );
-
-    return true;
-
-  } catch (error) {
-
-    console.error("ASCEND: Failed to remove data.", error);
-    return false;
-
-  }
-
+    } catch (error) {
+        console.error("ASCEND: Failed to remove data.", error);
+        return false;
+    }
 }
 
 
@@ -91,34 +109,49 @@ function removeData(key) {
 ========================================= */
 
 function clearAllData() {
+    try {
+        const keysToRemove = [];
 
-  try {
+        for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
 
-    const keysToRemove = [];
+            if (key && key.startsWith(STORAGE_PREFIX)) {
+                keysToRemove.push(key);
+            }
+        }
 
-    for (let i = 0; i < localStorage.length; i++) {
+        keysToRemove.forEach(key => {
+            localStorage.removeItem(key);
+        });
 
-      const key = localStorage.key(i);
+        return true;
 
-      if (key && key.startsWith(STORAGE_PREFIX)) {
-        keysToRemove.push(key);
-      }
-
+    } catch (error) {
+        console.error("ASCEND: Failed to clear data.", error);
+        return false;
     }
+}
 
-    keysToRemove.forEach(key => {
-      localStorage.removeItem(key);
+
+/* =========================================
+   CREATE PERSISTENT STATE
+========================================= */
+
+function createPersistentState() {
+    const persistentState = {};
+
+    Object.keys(AppState).forEach(section => {
+        // Application flags are temporary runtime state.
+        if (section === "application") {
+            return;
+        }
+
+        persistentState[section] = cloneStorageValue(
+            AppState[section]
+        );
     });
 
-    return true;
-
-  } catch (error) {
-
-    console.error("ASCEND: Failed to clear data.", error);
-    return false;
-
-  }
-
+    return persistentState;
 }
 
 
@@ -127,14 +160,80 @@ function clearAllData() {
 ========================================= */
 
 function saveAppState() {
+    if (typeof AppState === "undefined") {
+        console.warn("ASCEND: AppState is unavailable.");
+        return false;
+    }
 
-  if (typeof AppState === "undefined") {
-    console.warn("ASCEND: AppState is unavailable.");
-    return false;
-  }
+    return saveData(
+        "app_state",
+        createPersistentState()
+    );
+}
 
-  return saveData("app_state", AppState);
 
+/* =========================================
+   SAFELY RESTORE OBJECT DATA
+========================================= */
+
+function restoreStorageObject(target, saved) {
+    if (
+        !isStoragePlainObject(target) ||
+        !isStoragePlainObject(saved)
+    ) {
+        return false;
+    }
+
+    let restored = false;
+
+    Object.keys(saved).forEach(property => {
+        // Only restore properties that exist in the
+        // current application's default state.
+        if (!Object.prototype.hasOwnProperty.call(target, property)) {
+            return;
+        }
+
+        const currentValue = target[property];
+        const savedValue = saved[property];
+
+        if (Array.isArray(currentValue)) {
+            if (Array.isArray(savedValue)) {
+                target[property] = cloneStorageValue(savedValue);
+                restored = true;
+            }
+
+            return;
+        }
+
+        if (isStoragePlainObject(currentValue)) {
+            if (isStoragePlainObject(savedValue)) {
+                if (restoreStorageObject(currentValue, savedValue)) {
+                    restored = true;
+                }
+            }
+
+            return;
+        }
+
+        if (currentValue === null) {
+            if (savedValue === null) {
+                target[property] = null;
+                restored = true;
+            }
+
+            return;
+        }
+
+        if (
+            savedValue !== null &&
+            typeof savedValue === typeof currentValue
+        ) {
+            target[property] = savedValue;
+            restored = true;
+        }
+    });
+
+    return restored;
 }
 
 
@@ -143,38 +242,54 @@ function saveAppState() {
 ========================================= */
 
 function restoreAppState() {
-
-  if (typeof AppState === "undefined") {
-    console.warn("ASCEND: AppState is unavailable.");
-    return false;
-  }
-
-  const savedState = loadData("app_state");
-
-  if (!savedState || typeof savedState !== "object") {
-    return false;
-  }
-
-  Object.keys(AppState).forEach(section => {
-
-    if (
-      Object.prototype.hasOwnProperty.call(savedState, section) &&
-      savedState[section] &&
-      typeof savedState[section] === "object" &&
-      !Array.isArray(savedState[section])
-    ) {
-
-      Object.assign(
-        AppState[section],
-        savedState[section]
-      );
-
+    if (typeof AppState === "undefined") {
+        console.warn("ASCEND: AppState is unavailable.");
+        return false;
     }
 
-  });
+    const savedState = loadData("app_state");
 
-  return true;
+    if (!isStoragePlainObject(savedState)) {
+        return false;
+    }
 
+    let restoredAnySection = false;
+
+    Object.keys(AppState).forEach(section => {
+        // Never restore temporary application flags.
+        if (section === "application") {
+            return;
+        }
+
+        if (
+            !Object.prototype.hasOwnProperty.call(savedState, section) ||
+            !isStoragePlainObject(savedState[section])
+        ) {
+            return;
+        }
+
+        const restored = restoreStorageObject(
+            AppState[section],
+            savedState[section]
+        );
+
+        if (!restored) {
+            return;
+        }
+
+        restoredAnySection = true;
+
+        // Notify modules that this section has been restored.
+        if (typeof emitEvent === "function") {
+            emitEvent("state:changed", {
+                section,
+                updates: AppState[section],
+                restored: true
+            });
+        }
+    });
+
+    return restoredAnySection;
 }
 
 
@@ -183,21 +298,15 @@ function restoreAppState() {
 ========================================= */
 
 function isStorageAvailable() {
+    try {
+        const testKey = STORAGE_PREFIX + "test";
 
-  try {
+        localStorage.setItem(testKey, "available");
+        localStorage.removeItem(testKey);
 
-    const testKey = STORAGE_PREFIX + "test";
+        return true;
 
-    localStorage.setItem(testKey, "available");
-    localStorage.removeItem(testKey);
-
-    return true;
-
-  } catch (error) {
-
-    return false;
-
-  }
-
+    } catch (error) {
+        return false;
+    }
 }
-
