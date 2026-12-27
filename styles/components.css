@@ -1,1 +1,397 @@
 
+/* HEADER */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.brand {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.wordmark {
+  font-family:'Montserrat',sans-serif;
+  font-size:25px;
+  font-weight:600;
+  letter-spacing:3px;
+}
+
+.wordmark span {
+  color:#a7b5a8;
+}
+
+.descriptor {
+  font-size:9px;
+  letter-spacing:2.4px;
+  color:#b6b9b2;
+  font-weight:500;
+}
+
+.profile {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--line);
+  border-radius:50%;
+  color:var(--ivory);
+  background:transparent;
+  cursor:pointer;
+}
+
+/* MUSIC PLAYER */
+.music {
+  position:relative;
+  height:330px;
+  overflow:hidden;
+  border-radius:5px;
+  margin-bottom:25px;
+  background:#222;
+}
+
+.music img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.88;
+  display:block;
+  transition:opacity .35s ease;
+}
+
+.music::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(9,12,10,.92) 0%,rgba(9,12,10,.15) 70%,rgba(9,12,10,.08) 100%);
+  pointer-events:none;
+}
+
+.music-content {
+  position:absolute;
+  z-index:2;
+  bottom:23px;
+  left:22px;
+  right:22px;
+}
+
+.track {
+  font-family:'Montserrat',sans-serif;
+  font-size:25px;
+  font-weight:600;
+  letter-spacing:-.5px;
+  color:#fff;
+}
+
+.artist {
+  color:#e0e2dc;
+  font-size:13px;
+  margin-top:5px;
+}
+
+.music-controls {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-top:18px;
+}
+
+.music-controls button {
+  background:none;
+  border:none;
+  color:white;
+  font-size:21px;
+  cursor:pointer;
+}
+
+.music-controls .play {
+  width:38px;
+  height:38px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:50%;
+  font-size:15px;
+}
+
+/* THOUGHT */
+.quote-section {
+  padding:8px 3px 30px;
+}
+
+.quote-label {
+  font-size:9px;
+  letter-spacing:2.5px;
+  color:#aeb5ab;
+  font-weight:600;
+  margin-bottom:13px;
+}
+
+.quote {
+  font-family:'Montserrat',sans-serif;
+  font-size:23px;
+  line-height:1.55;
+  font-weight:300;
+  letter-spacing:-.4px;
+  color:#f5f4ee;
+}
+
+.quote-note {
+  margin-top:12px;
+  color:#c0c4bb;
+  font-size:12px;
+}
+
+/* FOUNDATIONS */
+.foundation-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:12px 0 17px;
+}
+
+.foundation-head h2,
+.today h2 {
+  font-family:'Montserrat',sans-serif;
+  font-size:21px;
+  font-weight:500;
+  letter-spacing:-.5px;
+  color:#f5f4ee;
+}
+
+.foundation-head span {
+  color:#b6b9b2;
+  font-size:11px;
+}
+
+.foundation-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.module {
+  height:185px;
+  position:relative;
+  overflow:hidden;
+  border-radius:4px;
+  background:#242824;
+  cursor:pointer;
+  border:none;
+  padding:0;
+  text-align:left;
+  color:inherit;
+}
+
+.module img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.83;
+  transition:transform .5s ease;
+}
+
+.module:active img {
+  transform:scale(1.04);
+}
+
+.module::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(8,11,9,.9) 0%,rgba(8,11,9,.08) 75%);
+  pointer-events:none;
+}
+
+.module-content {
+  position:absolute;
+  z-index:2;
+  bottom:16px;
+  left:15px;
+}
+
+.module h3 {
+  font-family:'Montserrat',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  color:#fff;
+}
+
+.module p {
+  font-size:11px;
+  color:#e0e2dc;
+  margin-top:4px;
+}
+
+/* TODAY'S RHYTHM */
+.today {
+  margin-top:34px;
+}
+
+.today-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.today-top span {
+  color:#b6b9b2;
+  font-size:11px;
+}
+
+.schedule {
+  border-top:1px solid var(--line);
+}
+
+.schedule-item {
+  display:flex;
+  align-items:center;
+  padding:17px 4px;
+  border-bottom:1px solid var(--line);
+  gap:17px;
+}
+
+.schedule-time {
+  font-size:11px;
+  color:#b6b9b2;
+  width:55px;
+  flex-shrink:0;
+}
+
+.schedule-info {
+  flex:1;
+}
+
+.schedule-info h3 {
+  font-size:13px;
+  font-weight:500;
+  color:#f0f0e9;
+}
+
+.schedule-info p {
+  font-size:11px;
+  color:#aeb3aa;
+  margin-top:4px;
+}
+
+.schedule-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+}
+
+/* INTERNAL SCREENS */
+.internal-screen {
+  display:none;
+  min-height:70vh;
+}
+
+.internal-screen.active {
+  display:block;
+}
+
+.screen-top {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:35px;
+}
+
+.back-button {
+  background:none;
+  border:1px solid var(--line);
+  border-radius:50%;
+  width:38px;
+  height:38px;
+  color:var(--ivory);
+  font-size:20px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.screen-title {
+  font-family:'Montserrat',sans-serif;
+  font-size:23px;
+  font-weight:500;
+  letter-spacing:1px;
+}
+
+.screen-description {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:25px;
+}
+
+/* PROFILE */
+.profile-identity {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:28px 0 24px;
+}
+
+.profile-avatar {
+  width:116px;
+  height:116px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);
+  background:#222923;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.profile-avatar svg {
+  width:46px;
+  height:46px;
+  color:#a7b5a8;
+}
+
+.profile-name {
+  margin-top:17px;
+  font-family:'Montserrat',sans-serif;
+  font-size:20px;
+  font-weight:400;
+  letter-spacing:.3px;
+  color:var(--ivory);
+}
+
+.profile-menu {
+  margin-top:5px;
+}
+
+.profile-menu button {
+  width:100%;
+  background:transparent;
+  color:var(--ivory);
+  border:none;
+  border-bottom:1px solid var(--line);
+  padding:20px 4px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:14px;
+  text-align:left;
+  cursor:pointer;
+}
+
+/* RESPONSIVE COMPONENTS */
+@media (max-width:380px) {
+  .music {
+    height:290px;
+  }
+
+  .module {
+    height:165px;
+  }
+
+  .quote {
+    font-size:21px;
+  }
+}
+
