@@ -4,7 +4,10 @@ window.ExerciseInstructions = window.ExerciseInstructions || {};
    ASCEND - ADDITIONAL EXERCISE INSTRUCTIONS
 ======================================== */
 
-window.ExerciseInstructions.fullBody = {
+window.ExerciseInstructions.additional =
+    window.ExerciseInstructions.additional || {};
+
+window.ExerciseInstructions.additional.fullBody = {
 
     "dumbbell-push-press": {
         startingPosition: "Stand with your feet shoulder-width apart, holding a dumbbell in each hand at shoulder height. Keep your core engaged.",
