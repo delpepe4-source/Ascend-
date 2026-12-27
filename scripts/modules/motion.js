@@ -990,6 +990,301 @@ async function renderWorkoutScreen() {
         }
     }
 
+   /* ========================================
+   EXERCISE DETAIL SCREEN
+======================================== */
+
+function createInstructionSection(title, content) {
+
+    const section = createElement(
+        "section",
+        "exercise-detail-instruction"
+    );
+
+    section.appendChild(createElement(
+        "h3",
+        "",
+        title
+    ));
+
+    const text = Array.isArray(content)
+        ? content.join(" ")
+        : content;
+
+    section.appendChild(createElement(
+        "p",
+        "",
+        text || "Instructions for this section are not available yet."
+    ));
+
+    return section;
+}
+
+function createDetailField(labelText, inputType, name, placeholder) {
+
+    const wrapper = createElement(
+        "label",
+        "exercise-detail-field"
+    );
+
+    wrapper.appendChild(createElement(
+        "span",
+        "",
+        labelText
+    ));
+
+    const input = createElement("input");
+
+    input.type = inputType;
+    input.name = name;
+    input.placeholder = placeholder || "";
+    input.min = "0";
+    input.step = inputType === "number" ? "any" : "1";
+
+    wrapper.appendChild(input);
+
+    return wrapper;
+}
+
+function renderExerciseDetail() {
+
+    if (!selectedExercise) return;
+
+    currentView = "exercise-detail";
+
+    const exercise = selectedExercise;
+    const instructions = findExerciseInstructions(exercise.id);
+
+    contentElement.replaceChildren();
+
+    contentElement.appendChild(createWorkoutHeader(
+        exercise.name,
+        "Review the movement and prepare your training settings."
+    ));
+
+    /* EXERCISE IMAGE */
+
+    const imageContainer = createElement(
+        "div",
+        "exercise-detail-image"
+    );
+
+    const image = createElement("img");
+
+    image.alt = exercise.name;
+    image.loading = "eager";
+
+    imageContainer.appendChild(image);
+    contentElement.appendChild(imageContainer);
+
+    ExerciseLibrary.getImage(exercise)
+        .then(imageURL => {
+
+            if (
+                image.isConnected &&
+                selectedExercise === exercise
+            ) {
+                image.src = imageURL;
+            }
+
+        })
+        .catch(error => {
+
+            console.warn(
+                "ASCEND: Exercise detail image unavailable.",
+                exercise.id,
+                error
+            );
+
+            imageContainer.classList.add(
+                "exercise-detail-image-unavailable"
+            );
+
+        });
+
+    /* EXERCISE INFORMATION */
+
+    const information = createElement(
+        "section",
+        "exercise-detail-information"
+    );
+
+    information.appendChild(createElement(
+        "p",
+        "motion-eyebrow",
+        "MOVEMENT GUIDE"
+    ));
+
+    if (exercise.muscles?.primary?.length) {
+
+        information.appendChild(createElement(
+            "p",
+            "exercise-detail-meta",
+            "Primary muscles: " +
+            exercise.muscles.primary.join(", ")
+        ));
+
+    }
+
+    if (exercise.equipment?.length) {
+
+        information.appendChild(createElement(
+            "p",
+            "exercise-detail-meta",
+            "Equipment: " + exercise.equipment.join(", ")
+        ));
+
+    }
+
+    contentElement.appendChild(information);
+
+    /* INSTRUCTIONS */
+
+    const instructionHeading = createElement(
+        "h2",
+        "exercise-detail-heading",
+        "Exercise Instructions"
+    );
+
+    contentElement.appendChild(instructionHeading);
+
+    const instructionList = createElement(
+        "div",
+        "exercise-detail-instructions"
+    );
+
+    instructionList.appendChild(createInstructionSection(
+        "Starting Position",
+        instructions?.startingPosition
+    ));
+
+    instructionList.appendChild(createInstructionSection(
+        "Execution",
+        instructions?.execution
+    ));
+
+    instructionList.appendChild(createInstructionSection(
+        "Breathing",
+        instructions?.breathing
+    ));
+
+    instructionList.appendChild(createInstructionSection(
+        "Safety Tips",
+        instructions?.safetyTips
+    ));
+
+    contentElement.appendChild(instructionList);
+
+    /* WORKOUT SETTINGS */
+
+    const settings = createElement(
+        "section",
+        "exercise-detail-settings"
+    );
+
+    settings.appendChild(createElement(
+        "h2",
+        "exercise-detail-heading",
+        "Your Workout Settings"
+    ));
+
+    /* WEIGHT UNIT */
+
+    const unitWrapper = createElement(
+        "label",
+        "exercise-detail-field"
+    );
+
+    unitWrapper.appendChild(createElement(
+        "span",
+        "",
+        "Weight Unit"
+    ));
+
+    const unitSelect = createElement("select");
+    unitSelect.name = "weightUnit";
+
+    ["KG", "LBS"].forEach(unit => {
+
+        const option = createElement(
+            "option",
+            "",
+            unit
+        );
+
+        option.value = unit;
+        unitSelect.appendChild(option);
+
+    });
+
+    unitWrapper.appendChild(unitSelect);
+    settings.appendChild(unitWrapper);
+
+    /* WEIGHT AND REPS */
+
+    const fieldGrid = createElement(
+        "div",
+        "exercise-detail-field-grid"
+    );
+
+    fieldGrid.appendChild(createDetailField(
+        "Weight",
+        "number",
+        "weight",
+        "e.g. 10"
+    ));
+
+    fieldGrid.appendChild(createDetailField(
+        "Target Reps",
+        "number",
+        "reps",
+        "e.g. 12"
+    ));
+
+    settings.appendChild(fieldGrid);
+
+    /* OPTIONAL TARGET TIME */
+
+    settings.appendChild(createDetailField(
+        "Target Time (minutes) — Optional",
+        "number",
+        "targetTime",
+        "e.g. 2"
+    ));
+
+    /* CUSTOM REST DURATION */
+
+    settings.appendChild(createDetailField(
+        "Rest Duration (seconds)",
+        "number",
+        "restDuration",
+        "90"
+    ));
+
+    const restInput = settings.querySelector(
+        '[name="restDuration"]'
+    );
+
+    restInput.value = "90";
+    restInput.min = "0";
+    restInput.step = "1";
+
+    contentElement.appendChild(settings);
+
+    /* START BUTTON — SESSION BEHAVIOR COMES NEXT */
+
+    const startButton = createElement(
+        "button",
+        "exercise-detail-start",
+        "START EXERCISE"
+    );
+
+    startButton.type = "button";
+    startButton.disabled = true;
+    startButton.title = "Workout timer will be connected in the next step.";
+
+    contentElement.appendChild(startButton);
+}
     /* ========================================
        MAIN RENDER
     ======================================== */
@@ -1012,6 +1307,12 @@ async function renderWorkoutScreen() {
 
     } else if (currentView === "exercise-list" && selectedCategory) {
 
+       } else if (
+    currentView === "exercise-detail" &&
+    selectedExercise
+) {
+       renderExerciseDetail();
+       
         renderCategoryExercises(selectedCategory.id);
 
     } else {
@@ -1028,6 +1329,19 @@ async function renderWorkoutScreen() {
     ======================================== */
 
     function handleBack() {
+if (currentView === "exercise-detail") {
+
+    selectedExercise = null;
+
+    if (exerciseReturnView === "exercise-list" && selectedCategory) {
+        renderCategoryExercises(selectedCategory.id);
+    } else {
+        renderExerciseBrowser();
+    }
+
+    return true;
+}
+       
 if (currentView === "exercise-browser") {
 
     renderWorkoutScreen();
@@ -1092,7 +1406,26 @@ if (currentView === "exercise-browser") {
 
         return;
     }
+if (action === "open-exercise") {
 
+    const exerciseId = actionButton.dataset.exerciseId;
+
+    const exercise = ExerciseLibrary.getById(exerciseId);
+
+    if (!exercise) {
+        console.warn(
+            "ASCEND: Exercise not found.",
+            exerciseId
+        );
+        return;
+    }
+
+    exerciseReturnView = currentView;
+    selectedExercise = exercise;
+
+    renderExerciseDetail();
+    return;
+}
     if (action === "back-to-categories") {
         renderWorkoutScreen();
         return;
