@@ -466,6 +466,57 @@ const ExerciseCategoryMap = (() => {
         burpees
     `);
 
+/* =====================================
+   ADDITIONAL EXERCISES
+===================================== */
+
+assign("fullBody", `
+    dumbbell-push-press
+    overhead-squat
+`);
+
+assign("upperBody", `
+    dumbbell-reverse-wrist-curl
+    dumbbell-row
+    dumbbell-scaption
+    dumbbell-shrug
+    dumbbell-upright-row
+    dumbbell-wrist-curl
+    lateral-neck-raise
+    neck-extension
+    neck-flexion
+    reverse-curl
+    reverse-wrist-curl
+    smith-machine-shrug
+    wrist-curl
+    wrist-roller
+    wall-handstand-hold
+`);
+
+assign("lowerBody", `
+    cable-kickback
+    cable-pull-through
+    crab-walk
+    leg-press-moving-plate
+    tibialis-raise-machine
+    back-extensions
+`);
+
+assign("core", `
+    kettlebell-windmill
+    landmine-rotation
+    sit-up
+    superman
+`);
+
+assign("flexibility", `
+    squat-to-stand
+`);
+
+assign("conditioning", `
+    dumbbell-front-rack-carry
+    farmers-walk
+`);  
     /* WARM-UP / ACTIVATION */
 
     const warmUps = [
