@@ -10,8 +10,14 @@ const MotionModule = (() => {
     let contentElement = null;
 
     let currentView = "home";
-    let selectedCategory = null;
-    let workoutLoadToken = 0;
+let selectedCategory = null;
+let workoutLoadToken = 0;
+let browserSearchQuery = "";
+let browserFilters = {
+    muscle: "",
+    equipment: "",
+    difficulty: ""
+};
 
     /* ========================================
        ELEMENT HELPER
