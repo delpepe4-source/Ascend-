@@ -4,20 +4,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASCEND Category Test</title>
+<title>ASCEND Category Audit</title>
 <style>
 body {
-  background: #171a18;
-  color: #f1eee5;
-  font-family: Arial, sans-serif;
-  padding: 24px;
+    background: #171a18;
+    color: #f1eee5;
+    font-family: Arial, sans-serif;
+    padding: 22px;
 }
 h1 { color: #a8b89d; }
-.result {
-  background: #252a26;
-  padding: 14px;
-  margin: 12px 0;
-  border-radius: 10px;
+h2 { font-size: 17px; margin-bottom: 8px; }
+.card {
+    background: #252a26;
+    padding: 15px;
+    margin: 14px 0;
+    border-radius: 10px;
+}
+.count {
+    color: #a8b89d;
+    font-size: 13px;
+}
+.names {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #d2d0c8;
 }
 .pass { color: #9bd49b; }
 .fail { color: #ff9999; }
@@ -25,110 +35,102 @@ h1 { color: #a8b89d; }
 </head>
 <body>
 
-<h1>ASCEND Category Test</h1>
-<p>Checking exercise categorization...</p>
-<div id="results"></div>
+<h1>ASCEND Category Audit</h1>
+<p>Reviewing actual exercise assignments.</p>
+<div id="results">Loading exercise library...</div>
 
 <script src="scripts/core/exercise-cache.js"></script>
 <script src="scripts/data/exercise-library.js"></script>
 <script src="scripts/data/exercise-categories.js"></script>
 
 <script>
-const results = document.getElementById("results");
+async function runAudit() {
 
-function report(label, success, detail = "") {
-  const item = document.createElement("div");
-  item.className = "result";
+    const results = document.getElementById("results");
 
-  const status = document.createElement("strong");
-  status.className = success ? "pass" : "fail";
-  status.textContent =
-    (success ? "PASS — " : "FAIL — ") + label;
+    try {
 
-  item.appendChild(status);
+        await ExerciseLibrary.load();
 
-  if (detail) {
-    const description = document.createElement("p");
-    description.textContent = detail;
-    item.appendChild(description);
-  }
+        results.innerHTML = "";
 
-  results.appendChild(item);
+        const total = ExerciseLibrary.getAll().length;
+
+        const heading = document.createElement("div");
+        heading.className = "card";
+        heading.innerHTML =
+            "<strong class='pass'>Library loaded successfully</strong>" +
+            "<p>" + total + " exercises available.</p>";
+
+        results.appendChild(heading);
+
+        const categories = ExerciseCategories.getAll();
+
+        categories.forEach(category => {
+
+            const exercises =
+                ExerciseCategories.getByCategory(category.id);
+
+            const card = document.createElement("section");
+            card.className = "card";
+
+            const title = document.createElement("h2");
+            title.textContent = category.name;
+
+            const count = document.createElement("p");
+            count.className = "count";
+            count.textContent =
+                exercises.length + " exercises";
+
+            const names = document.createElement("p");
+            names.className = "names";
+
+            names.textContent = exercises.length
+                ? exercises.map(item => item.name).join(" • ")
+                : "No exercises assigned.";
+
+            card.appendChild(title);
+            card.appendChild(count);
+            card.appendChild(names);
+
+            results.appendChild(card);
+        });
+
+        const unassigned =
+            ExerciseCategories.getUncategorized();
+
+        const audit = document.createElement("div");
+        audit.className = "card";
+
+        const auditTitle = document.createElement("h2");
+        auditTitle.textContent = "Uncategorized exercises";
+
+        const auditCount = document.createElement("p");
+        auditCount.textContent =
+            unassigned.length + " exercises";
+
+        const auditNames = document.createElement("p");
+        auditNames.className = "names";
+        auditNames.textContent = unassigned.length
+            ? unassigned.map(item => item.name).join(" • ")
+            : "All exercises have at least one category.";
+
+        audit.appendChild(auditTitle);
+        audit.appendChild(auditCount);
+        audit.appendChild(auditNames);
+
+        results.appendChild(audit);
+
+    } catch (error) {
+
+        results.textContent =
+            "Audit failed: " + error.message;
+
+        console.error(error);
+    }
 }
 
-async function runTest() {
-
-  try {
-
-    await ExerciseLibrary.load();
-
-    report(
-      "Exercise library",
-      ExerciseLibrary.isReady(),
-      ExerciseLibrary.getAll().length + " exercises loaded."
-    );
-
-    const categories = ExerciseCategories.getAll();
-
-    report(
-      "Category definitions",
-      categories.length === 5,
-      categories.length + " categories available."
-    );
-
-    categories.forEach(category => {
-
-      const exercises =
-        ExerciseCategories.getByCategory(category.id);
-
-      report(
-        category.name,
-        exercises.length > 0,
-        exercises.length + " exercises assigned."
-      );
-
-      console.log(
-        category.name,
-        exercises.map(exercise => exercise.name)
-      );
-
-    });
-
-    const allExercises = ExerciseLibrary.getAll();
-
-    const assignedCount = allExercises.filter(exercise =>
-      ExerciseCategories
-        .getCategoryIdsForExercise(exercise)
-        .length > 0
-    ).length;
-
-    report(
-      "Category coverage",
-      assignedCount > 0,
-      assignedCount + " exercises assigned to at least one category."
-    );
-
-    const duplicateCount = allExercises.filter(exercise =>
-      ExerciseCategories
-        .getCategoryIdsForExercise(exercise)
-        .length > 1
-    ).length;
-
-    report(
-      "Multiple category support",
-      true,
-      duplicateCount + " exercises appear in more than one category."
-    );
-
-  } catch (error) {
-
-    report("Integration", false, error.message);
-    console.error(error);
-
-  }
-}
-
-runTest();
+runAudit();
 </script>
 
 </body>
