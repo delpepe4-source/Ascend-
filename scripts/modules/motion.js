@@ -1024,93 +1024,54 @@ if (currentView === "exercise-browser") {
     ======================================== */
 
     function handleMotionActions(event) {
-
-        const actionButton = event.target.closest(
-            "[data-motion-action]"
-        );
-
-        if (!actionButton || !contentElement.contains(actionButton)) {
-            return;
-        }
-
-        const action = actionButton.dataset.motionAction;
-
-        if (action === "open-workouts") {
-
-            renderWorkoutScreen();
-
-        }
 function handleMotionActions(event) {
 
-        const actionButton = event.target.closest(
-            "[data-motion-action]"
-        );
+    const actionButton = event.target.closest(
+        "[data-motion-action]"
+    );
 
-        if (!actionButton || !contentElement.contains(actionButton)) {
-            return;
-        }
-
-        const action = actionButton.dataset.motionAction;
-
-        if (action === "open-workouts") {
-
-            renderWorkoutScreen();
-
-        }
-
-        if (action === "open-category") {
-
-            const categoryId = actionButton.dataset.categoryId;
-
-            if (categoryId) {
-                renderCategoryExercises(categoryId);
-            }
-
-        }
-
-        if (action === "back-to-categories") {
-
-            renderWorkoutScreen();
-
-        }
-
-        if (action === "back-to-motion") {
-
-            workoutLoadToken++;
-            selectedCategory = null;
-            currentView = "home";
-
-            renderMotionHome();
-
-        }
+    if (!actionButton || !contentElement.contains(actionButton)) {
+        return;
     }
-       
-        if (action === "open-category") {
 
-            const categoryId = actionButton.dataset.categoryId;
+    const action = actionButton.dataset.motionAction;
 
-            if (categoryId) {
-                renderCategoryExercises(categoryId);
-            }
-
-        }
-
-        if (action === "back-to-categories") {
-
-            renderWorkoutScreen();
-
-        }
-
-        if (action === "back-to-motion") {
-
-            workoutLoadToken++;
-            selectedCategory = null;
-            currentView = "home";
-
-            renderMotionHome();
-
-        }
+    if (action === "open-workouts") {
+        renderWorkoutScreen();
+        return;
     }
+
+    if (action === "open-exercise-browser") {
+        renderExerciseBrowser();
+        return;
+    }
+
+    if (action === "open-category") {
+
+        const categoryId = actionButton.dataset.categoryId;
+
+        if (categoryId) {
+            renderCategoryExercises(categoryId);
+        }
+
+        return;
+    }
+
+    if (action === "back-to-categories") {
+        renderWorkoutScreen();
+        return;
+    }
+
+    if (action === "back-to-motion") {
+
+        workoutLoadToken++;
+        selectedCategory = null;
+        currentView = "home";
+
+        renderMotionHome();
+        return;
+    }
+}
 
     /* ========================================
        SCREEN CHANGE HANDLING
