@@ -1712,3 +1712,164 @@ button.workout-category-card:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+/* ========================================
+   ASCEND - EXERCISE DETAIL SCREEN
+======================================== */
+
+.exercise-detail-image {
+    width:100%;
+    height:235px;
+    overflow:hidden;
+    border-radius:5px;
+    background:#202622;
+    margin-bottom:20px;
+}
+
+.exercise-detail-image img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.exercise-detail-image-unavailable {
+    background:#202622;
+}
+
+.exercise-detail-information {
+    margin-bottom:25px;
+}
+
+.exercise-detail-meta {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+    margin-top:5px;
+}
+
+.exercise-detail-heading {
+    font-family:'Montserrat',sans-serif;
+    font-size:17px;
+    font-weight:500;
+    margin:25px 0 14px;
+}
+
+.exercise-detail-instructions {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.exercise-detail-instruction {
+    padding:15px;
+    background:#202622;
+    border:1px solid rgba(160,179,159,.12);
+    border-radius:5px;
+}
+
+.exercise-detail-instruction h3 {
+    color:#a0b39f;
+    font-family:'Montserrat',sans-serif;
+    font-size:12px;
+    font-weight:500;
+    margin-bottom:8px;
+}
+
+.exercise-detail-instruction p {
+    color:#d2d5ce;
+    font-size:11px;
+    line-height:1.75;
+}
+
+.exercise-detail-settings {
+    margin-top:27px;
+    padding-top:5px;
+}
+
+.exercise-detail-field {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:0;
+    margin-bottom:15px;
+}
+
+.exercise-detail-field > span {
+    color:#a0b39f;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+.exercise-detail-field input,
+.exercise-detail-field select {
+    width:100%;
+    height:44px;
+    padding:0 12px;
+    color:#f1f0e9;
+    background:#202622;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:5px;
+    font-family:'DM Sans',sans-serif;
+    font-size:12px;
+    outline:none;
+}
+
+.exercise-detail-field input:focus,
+.exercise-detail-field select:focus {
+    border-color:#a0b39f;
+}
+
+.exercise-detail-field input::placeholder {
+    color:#777d76;
+}
+
+.exercise-detail-field-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+
+button.exercise-detail-start {
+    width:100%;
+    min-height:48px;
+    margin:15px 0 30px;
+    border:1px solid rgba(160,179,159,.35);
+    border-radius:5px;
+    background:#829781;
+    color:#111713;
+    font-family:'Montserrat',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+button.exercise-detail-start:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+button.workout-exercise-card {
+    width:100%;
+    color:inherit;
+    text-align:left;
+    font:inherit;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+}
+
+button.workout-exercise-card:focus-visible {
+    outline:2px solid #a0b39f;
+    outline-offset:3px;
+}
+
+@media (max-width:380px) {
+    .exercise-detail-image {
+        height:205px;
+    }
+
+    .exercise-detail-instruction {
+        padding:13px;
+    }
+}
