@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -302,7 +301,6 @@ header {display:flex;justify-content:space-between;align-items:center;margin-bot
 .profile-name {margin-top:17px;font-family:'Montserrat',sans-serif;font-size:20px;font-weight:400;letter-spacing:.3px;color:var(--ivory)}
 .profile-menu {margin-top:5px}
 .profile-menu button {width:100%;background:transparent;color:var(--ivory);border:none;border-bottom:1px solid var(--line);padding:20px 4px;display:flex;justify-content:space-between;align-items:center;font-size:14px;text-align:left;cursor:pointer}
-.profile-menu span {color:#aeb5ab}
 
 /* RESPONSIVE */
 @media (max-width:380px) {
@@ -338,7 +336,8 @@ header {display:flex;justify-content:space-between;align-items:center;margin-bot
       <div class="wordmark">ASC<span>Ξ</span>ND</div>
       <div class="descriptor">PERSONAL GROWTH SYSTEM</div>
     </div>
-    <button class="profile" onclick="openScreen('profile')" aria-label="Open Profile">
+
+    <button class="profile" data-screen="profile" aria-label="Open Profile">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
         <circle cx="12" cy="8" r="3.5"/>
         <path d="M5 21c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"/>
@@ -348,15 +347,18 @@ header {display:flex;justify-content:space-between;align-items:center;margin-bot
 
   <!-- HOME SCREEN -->
   <main id="homeScreen">
+
     <section class="music">
       <img id="musicImage" src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85" alt="Atmospheric landscape">
+
       <div class="music-content">
         <div class="track" id="trackTitle">The Quiet Within</div>
         <div class="artist" id="trackArtist">A moment to slow down</div>
+
         <div class="music-controls">
-          <button onclick="previousTrack()" aria-label="Previous track">‹</button>
-          <button class="play" id="playButton" onclick="togglePlay()" aria-label="Play">▶</button>
-          <button onclick="nextTrack()" aria-label="Next track">›</button>
+          <button data-action="previous-track" aria-label="Previous track">‹</button>
+          <button class="play" id="playButton" data-action="toggle-play" aria-label="Play">▶</button>
+          <button data-action="next-track" aria-label="Next track">›</button>
         </div>
       </div>
     </section>
@@ -372,444 +374,95 @@ header {display:flex;justify-content:space-between;align-items:center;margin-bot
         <h2>Your foundations</h2>
         <span>EXPLORE</span>
       </div>
+
       <div class="foundation-grid">
-        <button class="module" onclick="openScreen('motion')">
+
+        <button class="module" data-screen="motion">
           <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=85" alt="Training">
-          <div class="module-content"><h3>MOTION</h3><p>Strength in movement</p></div>
+          <div class="module-content">
+            <h3>MOTION</h3>
+            <p>Strength in movement</p>
+          </div>
         </button>
-        <button class="module" onclick="openScreen('nourish')">
+
+        <button class="module" data-screen="nourish">
           <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=85" alt="Healthy food">
-          <div class="module-content"><h3>NOURISH</h3><p>Fuel your growth</p></div>
+          <div class="module-content">
+            <h3>NOURISH</h3>
+            <p>Fuel your growth</p>
+          </div>
         </button>
-        <button class="module" onclick="openScreen('fortune')">
+
+        <button class="module" data-screen="fortune">
           <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=85" alt="Finance">
-          <div class="module-content"><h3>FORTUNE</h3><p>Build your prosperity</p></div>
+          <div class="module-content">
+            <h3>FORTUNE</h3>
+            <p>Build your prosperity</p>
+          </div>
         </button>
-        <button class="module" onclick="openScreen('rhythm')">
+
+        <button class="module" data-screen="rhythm">
           <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=85" alt="Planning">
-          <div class="module-content"><h3>RHYTHM</h3><p>Make room for what matters</p></div>
+          <div class="module-content">
+            <h3>RHYTHM</h3>
+            <p>Make room for what matters</p>
+          </div>
         </button>
+
       </div>
     </section>
 
     <section class="today">
-      <div class="today-top"><h2>Today's rhythm</h2><span>YOUR DAY</span></div>
+      <div class="today-top">
+        <h2>Today's rhythm</h2>
+        <span>YOUR DAY</span>
+      </div>
+
       <div class="schedule">
         <div class="schedule-item">
           <div class="schedule-time">07:00 AM</div>
-          <div class="schedule-info"><h3>Morning movement</h3><p>Start with intention</p></div>
+          <div class="schedule-info">
+            <h3>Morning movement</h3>
+            <p>Start with intention</p>
+          </div>
           <div class="schedule-dot"></div>
         </div>
+
         <div class="schedule-item">
           <div class="schedule-time">12:00 PM</div>
-          <div class="schedule-info"><h3>Lunch & nourishment</h3><p>Give your body what it needs</p></div>
+          <div class="schedule-info">
+            <h3>Lunch & nourishment</h3>
+            <p>Give your body what it needs</p>
+          </div>
           <div class="schedule-dot"></div>
         </div>
+
         <div class="schedule-item">
           <div class="schedule-time">06:00 PM</div>
-          <div class="schedule-info"><h3>Personal time</h3><p>Invest in your own growth</p></div>
+          <div class="schedule-info">
+            <h3>Personal time</h3>
+            <p>Invest in your own growth</p>
+          </div>
           <div class="schedule-dot"></div>
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- INTERNAL SCREENS -->
-  <section id="internalScreen" class="internal-screen">
+  <section id="internalScreen" class="internal-screen" aria-live="polite">
+
     <div class="screen-top" id="screenTop">
-      <button class="back-button" onclick="goHome()" aria-label="Back">‹</button>
+      <button class="back-button" data-action="go-home" aria-label="Back">‹</button>
       <h1 class="screen-title" id="screenTitle"></h1>
     </div>
+
+    <!-- Panel modules render their content inside this container. -->
     <div id="screenContent"></div>
+
   </section>
+
 </div>
-
-<script>
-/* MUSIC PLAYER */
-const tracks = [
-  {title:"The Quiet Within",artist:"A moment to slow down",image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85"},
-  {title:"Into the Open",artist:"Find your own direction",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85"},
-  {title:"Beyond the Horizon",artist:"Keep moving forward",image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"}
-];
-let currentTrack=0;
-let playing=false;
-
-function renderTrack() {
-  const track=tracks[currentTrack];
-  const image=document.getElementById("musicImage");
-  image.style.opacity="0.2";
-  document.getElementById("trackTitle").textContent=track.title;
-  document.getElementById("trackArtist").textContent=track.artist;
-  const newImage=new Image();
-  newImage.onload=function(){image.src=track.image;image.style.opacity="0.88"};
-  newImage.onerror=function(){image.style.opacity="0.88"};
-  newImage.src=track.image;
-}
-function nextTrack(){currentTrack=(currentTrack+1)%tracks.length;renderTrack()}
-function previousTrack(){currentTrack=(currentTrack-1+tracks.length)%tracks.length;renderTrack()}
-function togglePlay(){playing=!playing;document.getElementById("playButton").textContent=playing?"Ⅱ":"▶"}
-
-/* INTERNAL NAVIGATION */
-const screens = {
-  motion:{title:"Motion",description:"Build strength. Find your rhythm."},
-  nourish:{title:"Nourish",description:"Eat well. Live well."},
-  fortune:{title:"Fortune",description:"Build awareness. Make better decisions. Create your future."},
-  rhythm:{title:"Rhythm",description:"Plan your time. Find your flow."}
-};
-
-function openScreen(name) {
-  const home=document.getElementById("homeScreen");
-  const internal=document.getElementById("internalScreen");
-  const title=document.getElementById("screenTitle");
-  const content=document.getElementById("screenContent");
-  const screenTop=document.getElementById("screenTop");
-
-  home.style.display="none";
-  internal.classList.add("active");
-  internal.classList.remove("motion-active","nourish-active","fortune-active","rhythm-active");
-
-  if(name==="motion") internal.classList.add("motion-active");
-  if(name==="nourish") internal.classList.add("nourish-active");
-  if(name==="fortune") internal.classList.add("fortune-active");
-  if(name==="rhythm") internal.classList.add("rhythm-active");
-
-  if(name==="profile") {
-    screenTop.style.display="none";
-    content.innerHTML=`
-      <div class="profile-identity">
-        <div class="profile-avatar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-            <circle cx="12" cy="8" r="3.5"/>
-            <path d="M5 21c0-4 2.8-6.5 7-6.5s7 2.5 7 6.5"/>
-          </svg>
-        </div>
-        <div class="profile-name">Your Name</div>
-      </div>
-      <div class="profile-menu">
-        <button onclick="openAboutMe()">About Me <span>›</span></button>
-        <button onclick="goHome()">Home <span>›</span></button>
-        <button onclick="goHome()">Notifications <span>›</span></button>
-        <button onclick="goHome()">General Settings <span>›</span></button>
-        <button onclick="goHome()">About ASCEND <span>›</span></button>
-      </div>`;
-  } else if(name==="about") {
-    screenTop.style.display="flex";
-    title.textContent="ABOUT ME";
-    content.innerHTML=`<p class="screen-description">Your personal identity and journey.</p>`;
-  } else if(name==="motion") {
-    screenTop.style.display="flex";
-    title.textContent="Motion";
-    content.innerHTML=`
-      <p class="motion-subtitle">Build strength. Find your rhythm.</p>
-      <section class="motion-hero">
-        <div class="motion-hero-content">
-          <div class="motion-eyebrow">YOUR FITNESS JOURNEY</div>
-          <h2>Become stronger,<br>one day at a time.</h2>
-          <p>Every session brings you closer to your goals.</p>
-        </div>
-      </section>
-      <section class="motion-section">
-        <div class="motion-section-header">
-          <h2>Activity History</h2>
-          <a class="motion-view-all" href="#" onclick="openHistory(event)">VIEW ALL →</a>
-        </div>
-        <div class="motion-activity-list">
-          <div class="motion-activity" onclick="openActivity('Upper Body Workout')">
-            <img class="motion-activity-image" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=300&q=80" alt="Upper body workout">
-            <div class="motion-activity-info"><h3>Upper Body Workout</h3><p>December 26 · Completed</p></div>
-            <span class="motion-activity-arrow">›</span>
-          </div>
-          <div class="motion-activity" onclick="openActivity('Lower Body Workout')">
-            <img class="motion-activity-image" src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=300&q=80" alt="Lower body workout">
-            <div class="motion-activity-info"><h3>Lower Body Workout</h3><p>December 24 · Completed</p></div>
-            <span class="motion-activity-arrow">›</span>
-          </div>
-          <div class="motion-activity" onclick="openActivity('Morning Run')">
-            <img class="motion-activity-image" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=300&q=80" alt="Morning run">
-            <div class="motion-activity-info"><h3>Morning Run</h3><p>December 22 · Completed</p></div>
-            <span class="motion-activity-arrow">›</span>
-          </div>
-        </div>
-      </section>
-      <section class="motion-space">
-        <div class="motion-eyebrow">YOUR MOTION SPACE</div>
-        <button class="motion-feature-card motion-workouts" onclick="openSection('Workouts')">
-          <div class="motion-feature-content"><h2>Workouts</h2><p>Explore training sessions</p></div>
-        </button>
-        <button class="motion-feature-card motion-plans" onclick="openSection('Workout Plans')">
-          <div class="motion-feature-content"><h2>Workout Plans</h2><p>Your training routines</p></div>
-        </button>
-      </section>
-      <section class="motion-closing-thought">
-        <div class="motion-eyebrow">A THOUGHT TO CARRY</div>
-        <h2>Strength is built in the moments you choose to show up.</h2>
-        <p>Keep moving. Keep becoming.</p>
-      </section>`;
-  } else if(name==="nourish") {
-    screenTop.style.display="flex";
-    title.textContent="Nourish";
-    content.innerHTML=`
-      <p class="nourish-subtitle">Eat well. Live well.</p>
-      <section class="nourish-hero">
-        <div class="nourish-hero-content">
-          <div class="nourish-eyebrow">A BETTER WAY TO EAT</div>
-          <h2>Fuel your body.<br>Enjoy every bite.</h2>
-          <p>Simple meals. Real ingredients. Everyday nourishment.</p>
-        </div>
-      </section>
-      <section class="nourish-section">
-        <h2 class="nourish-section-heading">Today's Nutrition</h2>
-        <div class="nourish-card">
-          <div class="nourish-nutrition-top">
-            <div><div class="nourish-nutrition-label">CALORIES CONSUMED</div><div class="nourish-calories">1,250</div></div>
-            <div class="nourish-calories-unit">of 2,000 kcal</div>
-          </div>
-          <div class="nourish-divider"></div>
-          <div class="nourish-macro-grid">
-            <div class="nourish-macro-item"><div class="nourish-macro-value">65g</div><div class="nourish-macro-name">PROTEIN</div></div>
-            <div class="nourish-macro-item"><div class="nourish-macro-value">140g</div><div class="nourish-macro-name">CARBS</div></div>
-            <div class="nourish-macro-item"><div class="nourish-macro-value">42g</div><div class="nourish-macro-name">FAT</div></div>
-          </div>
-        </div>
-        <div class="nourish-log-button">+ &nbsp; Log Food</div>
-        <div class="nourish-calculator">
-          <div class="nourish-calculator-title">Quick Food Calculator</div>
-          <div class="nourish-calculator-subtitle">Check the nutrition of your food.</div>
-          <div class="nourish-field-row"><div class="nourish-field nourish-food-field">Food name</div><div class="nourish-field nourish-weight-field">Weight (kg)</div></div>
-          <div class="nourish-results">
-            <div class="nourish-result"><div class="nourish-result-value">330</div><div class="nourish-result-label">CALORIES</div></div>
-            <div class="nourish-result"><div class="nourish-result-value">62g</div><div class="nourish-result-label">PROTEIN</div></div>
-            <div class="nourish-result"><div class="nourish-result-value">0g</div><div class="nourish-result-label">CARBS</div></div>
-            <div class="nourish-result"><div class="nourish-result-value">7.2g</div><div class="nourish-result-label">FAT</div></div>
-          </div>
-          <div class="nourish-calculator-hint">Nutrition values will appear after entering food and weight.</div>
-        </div>
-      </section>
-      <section class="nourish-explore">
-        <h2 class="nourish-section-heading">Explore</h2>
-        <div class="nourish-photo-card nourish-recipe-card"><div class="nourish-photo-content"><h3>Recipes</h3><p>Discover healthy meals made simple.</p></div></div>
-        <div class="nourish-photo-card nourish-meal-card"><div class="nourish-photo-content"><h3>Meal Planning</h3><p>Build a routine around your meals.</p></div></div>
-      </section>
-      <footer class="nourish-footer">ASCΞND</footer>`;
-  } else if(name==="fortune") {
-    screenTop.style.display="flex";
-    title.textContent="Fortune";
-    content.innerHTML=`
-      <p class="fortune-subtitle">Build awareness. Make better decisions. Create your future.</p>
-      <section class="fortune-hero">
-        <div class="fortune-hero-content">
-          <div class="fortune-eyebrow">A BETTER RELATIONSHIP WITH MONEY</div>
-          <h2>Take control.<br>Build your future.</h2>
-          <p>Understand your money. Make every decision count.</p>
-        </div>
-      </section>
-      <section class="fortune-section">
-        <h2 class="fortune-section-heading">Financial Overview</h2>
-        <div class="fortune-overview">
-          <div class="fortune-overview-label">TOTAL BALANCE</div>
-          <div class="fortune-balance">₱24,850</div>
-          <div class="fortune-overview-divider"></div>
-          <div class="fortune-overview-grid">
-            <div class="fortune-overview-item"><div class="fortune-overview-value">₱18,500</div><div class="fortune-overview-name">INCOME</div></div>
-            <div class="fortune-overview-item"><div class="fortune-overview-value">₱7,150</div><div class="fortune-overview-name">EXPENSES</div></div>
-          </div>
-        </div>
-      </section>
-      <section class="fortune-section">
-        <h2 class="fortune-section-heading">Money Activity</h2>
-        <div class="fortune-activity">
-          <div class="fortune-activity-top"><div class="fortune-activity-title">Recent Transactions</div><div class="fortune-view-all">VIEW ALL →</div></div>
-          <div class="fortune-filters"><div class="fortune-filter active">All</div><div class="fortune-filter">Income</div><div class="fortune-filter">Expenses</div><div class="fortune-filter">Savings</div></div>
-          <div class="fortune-transaction"><div class="fortune-transaction-left"><div class="fortune-transaction-name">Monthly Salary</div><div class="fortune-transaction-meta">Income · Dec 26, 2026</div></div><div class="fortune-transaction-amount fortune-income">+₱18,500</div></div>
-          <div class="fortune-transaction"><div class="fortune-transaction-left"><div class="fortune-transaction-name">Groceries</div><div class="fortune-transaction-meta">Food · Dec 25, 2026</div></div><div class="fortune-transaction-amount fortune-expense">−₱1,250</div></div>
-          <div class="fortune-transaction"><div class="fortune-transaction-left"><div class="fortune-transaction-name">Emergency Fund</div><div class="fortune-transaction-meta">Savings · Dec 24, 2026</div></div><div class="fortune-transaction-amount fortune-savings">−₱2,000</div></div>
-          <div class="fortune-transaction"><div class="fortune-transaction-left"><div class="fortune-transaction-name">Electricity Bill</div><div class="fortune-transaction-meta">Utilities · Dec 23, 2026</div></div><div class="fortune-transaction-amount fortune-expense">−₱1,850</div></div>
-        </div>
-      </section>
-      <section class="fortune-section">
-        <h2 class="fortune-section-heading">Savings Goals</h2>
-        <div class="fortune-photo-card fortune-savings-photo"><div class="fortune-photo-content"><h3>Save for What Matters</h3><p>Every little step brings you closer.</p></div></div>
-        <div class="fortune-detail-card">
-          <div class="fortune-detail-top"><div class="fortune-detail-title">Emergency Fund</div><div class="fortune-detail-percent">65%</div></div>
-          <div class="fortune-detail-amount">₱13,000</div><div class="fortune-detail-caption">of ₱20,000 goal</div>
-          <div class="fortune-progress-track"><div class="fortune-progress-fill" style="width:65%"></div></div>
-        </div>
-      </section>
-      <section class="fortune-section">
-        <h2 class="fortune-section-heading">Budget Planning</h2>
-        <div class="fortune-photo-card fortune-budget-photo"><div class="fortune-photo-content"><h3>Plan with Purpose</h3><p>Give every peso a place and a purpose.</p></div></div>
-        <div class="fortune-detail-card">
-          <div class="fortune-detail-top"><div class="fortune-detail-title">Monthly Budget</div></div>
-          <div class="fortune-budget-grid">
-            <div class="fortune-budget-item"><div class="fortune-budget-value">₱10,000</div><div class="fortune-budget-label">TOTAL BUDGET</div></div>
-            <div class="fortune-budget-item"><div class="fortune-budget-value">₱3,450</div><div class="fortune-budget-label">REMAINING</div></div>
-          </div>
-          <div class="fortune-progress-track"><div class="fortune-progress-fill" style="width:65.5%"></div></div>
-          <div class="fortune-detail-caption" style="margin-top:9px">65.5% of your monthly budget used</div>
-        </div>
-      </section>
-      <footer class="fortune-footer">ASCΞND</footer>`;
-  } else if(name==="rhythm") {
-    screenTop.style.display="flex";
-    title.textContent="Rhythm";
-    content.innerHTML=`
-      <p class="rhythm-subtitle">Plan your time. Find your flow.</p>
-
-      <!-- RHYTHM HERO -->
-      <section class="rhythm-hero">
-        <div class="rhythm-hero-content">
-          <div class="rhythm-eyebrow">MAKE EVERY DAY COUNT</div>
-          <h2>Own your time.</h2>
-          <p>Your schedule, events, and plans — organized in one place.</p>
-        </div>
-      </section>
-
-      <!-- TODAY'S SCHEDULE -->
-      <section class="rhythm-section">
-        <div class="rhythm-card-top">
-          <h2 class="rhythm-section-heading" style="margin:0">Today's Schedule</h2>
-          <span class="rhythm-action">DEC 27</span>
-        </div>
-        <div class="rhythm-card">
-          <div class="rhythm-event">
-            <div class="rhythm-event-time">07:00 AM</div>
-            <div class="rhythm-event-info"><h3>Morning Workout</h3><p>Motion · 1 hour</p></div>
-            <span class="rhythm-event-dot"></span>
-          </div>
-          <div class="rhythm-event">
-            <div class="rhythm-event-time">12:00 PM</div>
-            <div class="rhythm-event-info"><h3>Meal Preparation</h3><p>Nourish · 30 min</p></div>
-            <span class="rhythm-event-dot"></span>
-          </div>
-          <div class="rhythm-event">
-            <div class="rhythm-event-time">03:00 PM</div>
-            <div class="rhythm-event-info"><h3>Personal Appointment</h3><p>Personal · 1 hour</p></div>
-            <span class="rhythm-event-dot"></span>
-          </div>
-          <div class="rhythm-card-top" style="margin:17px 0 0;padding-top:13px;border-top:1px solid rgba(255,255,255,.09)">
-            <span></span><span class="rhythm-action">VIEW FULL DAY →</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- UPCOMING -->
-      <section class="rhythm-section">
-        <div class="rhythm-card-top">
-          <h2 class="rhythm-section-heading" style="margin:0">Upcoming</h2>
-          <span class="rhythm-action">VIEW ALL →</span>
-        </div>
-        <div class="rhythm-card">
-          <div class="rhythm-upcoming-row">
-            <div class="rhythm-date-block"><div class="rhythm-date-day">MON</div><div class="rhythm-date-number">28</div></div>
-            <div class="rhythm-upcoming-info"><h3>Doctor's Appointment</h3><p>10:00 AM · Personal</p></div>
-            <span class="rhythm-upcoming-arrow">›</span>
-          </div>
-          <div class="rhythm-upcoming-row">
-            <div class="rhythm-date-block"><div class="rhythm-date-day">TUE</div><div class="rhythm-date-number">29</div></div>
-            <div class="rhythm-upcoming-info"><h3>Project Meeting</h3><p>02:00 PM · Work</p></div>
-            <span class="rhythm-upcoming-arrow">›</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- CALENDAR -->
-      <section class="rhythm-section">
-        <h2 class="rhythm-section-heading">Calendar</h2>
-        <div class="rhythm-calendar-card">
-          <div class="rhythm-calendar-top">
-            <div class="rhythm-month">December 2026</div>
-            <div class="rhythm-month-nav"><span>‹</span><span>›</span></div>
-          </div>
-          <div class="rhythm-weekdays">
-            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-          </div>
-          <div class="rhythm-calendar-grid">
-            <div class="rhythm-day muted">29</div>
-            <div class="rhythm-day muted">30</div>
-            <div class="rhythm-day">1</div>
-            <div class="rhythm-day">2</div>
-            <div class="rhythm-day">3</div>
-            <div class="rhythm-day">4</div>
-            <div class="rhythm-day">5</div>
-
-            <div class="rhythm-day">6</div>
-            <div class="rhythm-day">7</div>
-            <div class="rhythm-day">8</div>
-            <div class="rhythm-day">9</div>
-            <div class="rhythm-day">10</div>
-            <div class="rhythm-day">11</div>
-            <div class="rhythm-day">12</div>
-
-            <div class="rhythm-day">13</div>
-            <div class="rhythm-day">14</div>
-            <div class="rhythm-day">15</div>
-            <div class="rhythm-day">16</div>
-            <div class="rhythm-day">17</div>
-            <div class="rhythm-day">18</div>
-            <div class="rhythm-day">19</div>
-
-            <div class="rhythm-day">20</div>
-            <div class="rhythm-day">21</div>
-            <div class="rhythm-day">22</div>
-            <div class="rhythm-day">23</div>
-            <div class="rhythm-day">24</div>
-            <div class="rhythm-day">25</div>
-            <div class="rhythm-day">26</div>
-
-            <div class="rhythm-day selected">27</div>
-            <div class="rhythm-day">28<span class="rhythm-day-dot"></span></div>
-            <div class="rhythm-day">29<span class="rhythm-day-dot gold"></span></div>
-            <div class="rhythm-day">30<span class="rhythm-day-dot"></span></div>
-            <div class="rhythm-day">31</div>
-            <div class="rhythm-day muted">1</div>
-            <div class="rhythm-day muted">2</div>
-          </div>
-
-          <div class="rhythm-legend">
-            <div class="rhythm-legend-item"><span class="rhythm-legend-dot"></span>Scheduled</div>
-            <div class="rhythm-legend-item"><span class="rhythm-legend-dot gold"></span>Upcoming</div>
-            <div class="rhythm-legend-item"><span class="rhythm-legend-dot ivory"></span>Selected</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SCHEDULE MANAGER -->
-      <section class="rhythm-section">
-        <h2 class="rhythm-section-heading">Schedule Manager</h2>
-        <div class="rhythm-manager">
-          <h3>Manage your time.</h3>
-          <p>Create and organize your events. Your schedules automatically appear in your calendar and daily schedule.</p>
-          <button class="rhythm-add-button" type="button">＋ &nbsp; Add New Schedule</button>
-        </div>
-      </section>
-
-      <footer class="rhythm-footer">ASCΞND</footer>`;
-  } else {
-    screenTop.style.display="flex";
-    const screen=screens[name];
-    if(!screen){goHome();return}
-    title.textContent=screen.title;
-    content.innerHTML=`<p class="screen-description">${screen.description}</p>`;
-  }
-
-  window.scrollTo(0,0);
-}
-
-/* MOTION PLACEHOLDER ACTIONS */
-function openHistory(event){event.preventDefault();alert('Activity History — full history screen to be built.')}
-function openActivity(name){alert(name+' — activity details to be built.')}
-function openSection(name){alert(name+' — screen to be built.')}
-
-/* PROFILE NAVIGATION */
-function openAboutMe(){openScreen("about")}
-
-function goHome() {
-  document.getElementById("homeScreen").style.display="block";
-  const internal=document.getElementById("internalScreen");
-  internal.classList.remove("active","motion-active","nourish-active","fortune-active","rhythm-active");
-  document.getElementById("screenTop").style.display="flex";
-  window.scrollTo(0,0);
-}
-</script>
 </body>
 </html>
