@@ -10,6 +10,7 @@ const MotionModule = (() => {
     let contentElement = null;
 
     let currentView = "home";
+    let selectedCategory = null;
     let workoutLoadToken = 0;
 
     /* ========================================
@@ -83,8 +84,10 @@ const MotionModule = (() => {
 
     function createFeatureCard(cardClass, title, description, action) {
 
-        const card = createElement("button", 
-            `motion-feature-card ${cardClass}`);
+        const card = createElement(
+            "button",
+            `motion-feature-card ${cardClass}`
+        );
 
         card.type = "button";
 
@@ -163,7 +166,8 @@ const MotionModule = (() => {
         contentElement.replaceChildren();
 
         contentElement.appendChild(createElement(
-            "p", "motion-subtitle",
+            "p",
+            "motion-subtitle",
             "Build strength. Find your rhythm."
         ));
 
@@ -212,15 +216,62 @@ const MotionModule = (() => {
     }
 
     /* ========================================
-       WORKOUT CATEGORY CARD
+       WORKOUT SCREEN HEADER
+    ======================================== */
+
+    function createWorkoutHeader(title, description, backAction, backLabel) {
+
+        const header = createElement(
+            "div",
+            "workout-screen-header"
+        );
+
+        const backButton = createElement(
+            "button",
+            "workout-back-button",
+            backLabel
+        );
+
+        backButton.type = "button";
+        backButton.dataset.motionAction = backAction;
+
+        header.appendChild(backButton);
+
+        header.appendChild(createElement(
+            "p",
+            "motion-eyebrow",
+            "YOUR TRAINING SPACE"
+        ));
+
+        header.appendChild(createElement(
+            "h2",
+            "workout-screen-title",
+            title
+        ));
+
+        header.appendChild(createElement(
+            "p",
+            "workout-screen-description",
+            description
+        ));
+
+        return header;
+    }
+
+    /* ========================================
+       CATEGORY CARD
     ======================================== */
 
     function createWorkoutCategoryCard(category, exercise) {
 
         const card = createElement(
-            "article",
+            "button",
             "workout-category-card"
         );
+
+        card.type = "button";
+        card.dataset.motionAction = "open-category";
+        card.dataset.categoryId = category.id;
 
         const imageContainer = createElement(
             "div",
@@ -229,7 +280,7 @@ const MotionModule = (() => {
 
         if (exercise) {
 
-            const image = createElement("img", "", "");
+            const image = createElement("img");
 
             image.alt = exercise.name;
             image.loading = "lazy";
@@ -290,59 +341,109 @@ const MotionModule = (() => {
     }
 
     /* ========================================
-       WORKOUT SCREEN
+       EXERCISE CARD
     ======================================== */
 
-    function renderWorkoutLoading() {
+    function createExerciseCard(exercise) {
+
+        const card = createElement(
+            "article",
+            "workout-exercise-card"
+        );
+
+        const imageContainer = createElement(
+            "div",
+            "workout-exercise-image"
+        );
+
+        const image = createElement("img");
+
+        image.alt = exercise.name;
+        image.loading = "lazy";
+
+        imageContainer.appendChild(image);
+
+        ExerciseLibrary.getImage(exercise)
+            .then(imageURL => {
+
+                if (image.isConnected) {
+                    image.src = imageURL;
+                }
+
+            })
+            .catch(error => {
+
+                console.warn(
+                    "ASCEND: Exercise image unavailable.",
+                    exercise.id,
+                    error
+                );
+
+                imageContainer.classList.add(
+                    "workout-exercise-image-unavailable"
+                );
+
+            });
+
+        const information = createElement(
+            "div",
+            "workout-exercise-information"
+        );
+
+        information.appendChild(createElement(
+            "h3",
+            "",
+            exercise.name
+        ));
+
+        if (exercise.level) {
+
+            information.appendChild(createElement(
+                "p",
+                "workout-exercise-level",
+                exercise.level
+            ));
+
+        }
+
+        card.appendChild(imageContainer);
+        card.appendChild(information);
+
+        return card;
+    }
+
+    /* ========================================
+       WORKOUT LOADING SCREEN
+    ======================================== */
+
+    function renderWorkoutLoading(message) {
 
         contentElement.replaceChildren();
 
-        const header = createElement(
-            "div",
-            "workout-screen-header"
-        );
-
-        const backButton = createElement(
-            "button",
-            "workout-back-button",
+        const header = createWorkoutHeader(
+            "Choose your workout.",
+            "Explore exercises and find the right movement for your training.",
+            "back-to-motion",
             "←  BACK TO MOTION"
         );
-
-        backButton.type = "button";
-        backButton.dataset.motionAction = "back-to-motion";
-
-        header.appendChild(backButton);
 
         contentElement.appendChild(header);
 
         contentElement.appendChild(createElement(
             "p",
-            "motion-eyebrow",
-            "YOUR TRAINING SPACE"
-        ));
-
-        contentElement.appendChild(createElement(
-            "h2",
-            "workout-screen-title",
-            "Choose your workout."
-        ));
-
-        contentElement.appendChild(createElement(
-            "p",
-            "workout-screen-description",
-            "Explore exercises and find the right movement for your training."
-        ));
-
-        contentElement.appendChild(createElement(
-            "p",
             "workout-loading",
-            "Loading your exercise library..."
+            message || "Loading your exercise library..."
         ));
     }
+
+    /* ========================================
+       WORKOUT CATEGORY SCREEN
+    ======================================== */
 
     async function renderWorkoutScreen() {
 
         currentView = "workouts";
+        selectedCategory = null;
 
         const token = ++workoutLoadToken;
 
@@ -354,7 +455,9 @@ const MotionModule = (() => {
                 typeof ExerciseLibrary === "undefined" ||
                 typeof ExerciseCategoryMap === "undefined"
             ) {
-                throw new Error("Workout library modules are unavailable.");
+                throw new Error(
+                    "Workout library modules are unavailable."
+                );
             }
 
             await ExerciseLibrary.load();
@@ -387,13 +490,14 @@ const MotionModule = (() => {
 
             });
 
-            const loadingMessage = contentElement.querySelector(
-                ".workout-loading"
-            );
+            contentElement.replaceChildren();
 
-            if (loadingMessage) {
-                loadingMessage.remove();
-            }
+            contentElement.appendChild(createWorkoutHeader(
+                "Choose your workout.",
+                "Explore exercises and find the right movement for your training.",
+                "back-to-motion",
+                "←  BACK TO MOTION"
+            ));
 
             contentElement.appendChild(grid);
 
@@ -423,6 +527,123 @@ const MotionModule = (() => {
     }
 
     /* ========================================
+       CATEGORY EXERCISE LIST
+    ======================================== */
+
+    async function renderCategoryExercises(categoryId) {
+
+        const category = getWorkoutCategories().find(
+            item => item.id === categoryId
+        );
+
+        if (!category) {
+            console.warn(
+                "ASCEND Workout: Unknown category.",
+                categoryId
+            );
+            return;
+        }
+
+        currentView = "exercise-list";
+        selectedCategory = category;
+
+        const token = ++workoutLoadToken;
+
+        contentElement.replaceChildren();
+
+        contentElement.appendChild(createWorkoutHeader(
+            category.name,
+            category.description,
+            "back-to-categories",
+            "←  BACK TO CATEGORIES"
+        ));
+
+        contentElement.appendChild(createElement(
+            "p",
+            "workout-loading",
+            "Loading exercises..."
+        ));
+
+        try {
+
+            await ExerciseLibrary.load();
+
+            if (
+                token !== workoutLoadToken ||
+                currentView !== "exercise-list"
+            ) {
+                return;
+            }
+
+            const exercises = getCategoryExercises(category);
+
+            contentElement.replaceChildren();
+
+            contentElement.appendChild(createWorkoutHeader(
+                category.name,
+                category.description,
+                "back-to-categories",
+                "←  BACK TO CATEGORIES"
+            ));
+
+            contentElement.appendChild(createElement(
+                "p",
+                "workout-exercise-count",
+                `${exercises.length} exercises`
+            ));
+
+            if (exercises.length === 0) {
+
+                contentElement.appendChild(createElement(
+                    "p",
+                    "workout-empty-state",
+                    "No exercises are available in this category yet."
+                ));
+
+                return;
+            }
+
+            const list = createElement(
+                "div",
+                "workout-exercise-list"
+            );
+
+            exercises.forEach(exercise => {
+
+                list.appendChild(
+                    createExerciseCard(exercise)
+                );
+
+            });
+
+            contentElement.appendChild(list);
+
+        } catch (error) {
+
+            console.error(
+                "ASCEND Workout: Could not load category exercises.",
+                error
+            );
+
+            if (
+                token !== workoutLoadToken ||
+                currentView !== "exercise-list"
+            ) {
+                return;
+            }
+
+            const loadingMessage = contentElement.querySelector(
+                ".workout-loading"
+            );
+
+            if (loadingMessage) {
+                loadingMessage.textContent =
+                    "We couldn't load these exercises. Please try again.";
+            }
+        }
+    }
+
+    /* ========================================
        MAIN RENDER
     ======================================== */
 
@@ -435,9 +656,17 @@ const MotionModule = (() => {
         internalElement.classList.add("motion-active");
 
         if (currentView === "workouts") {
+
             renderWorkoutScreen();
+
+        } else if (currentView === "exercise-list" && selectedCategory) {
+
+            renderCategoryExercises(selectedCategory.id);
+
         } else {
+
             renderMotionHome();
+
         }
 
         return true;
@@ -453,13 +682,30 @@ const MotionModule = (() => {
             "[data-motion-action]"
         );
 
-        if (!actionButton) return;
+        if (!actionButton || !contentElement.contains(actionButton)) {
+            return;
+        }
 
         const action = actionButton.dataset.motionAction;
 
         if (action === "open-workouts") {
 
-            currentView = "workouts";
+            renderWorkoutScreen();
+
+        }
+
+        if (action === "open-category") {
+
+            const categoryId = actionButton.dataset.categoryId;
+
+            if (categoryId) {
+                renderCategoryExercises(categoryId);
+            }
+
+        }
+
+        if (action === "back-to-categories") {
+
             renderWorkoutScreen();
 
         }
@@ -467,7 +713,9 @@ const MotionModule = (() => {
         if (action === "back-to-motion") {
 
             workoutLoadToken++;
+            selectedCategory = null;
             currentView = "home";
+
             renderMotionHome();
 
         }
@@ -495,13 +743,17 @@ const MotionModule = (() => {
             if (currentScreen === "motion") {
 
                 currentView = "home";
+                selectedCategory = null;
                 workoutLoadToken++;
+
                 render();
 
             } else {
 
                 currentView = "home";
+                selectedCategory = null;
                 workoutLoadToken++;
+
                 internalElement.classList.remove("motion-active");
 
             }
@@ -587,6 +839,7 @@ const MotionModule = (() => {
 
         isInitialized = false;
         currentView = "home";
+        selectedCategory = null;
 
         internalElement = null;
         contentElement = null;
