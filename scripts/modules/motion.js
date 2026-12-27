@@ -1024,7 +1024,6 @@ if (currentView === "exercise-browser") {
     ======================================== */
 
     function handleMotionActions(event) {
-function handleMotionActions(event) {
 
     const actionButton = event.target.closest(
         "[data-motion-action]"
