@@ -431,6 +431,276 @@ let browserFilters = {
         ));
     }
 
+/* ========================================
+   ASCEND - EXERCISE BROWSER
+======================================== */
+
+function getBrowserFilterOptions(exercises) {
+
+    const muscles = new Set();
+    const equipment = new Set();
+    const difficulties = new Set();
+
+    exercises.forEach(exercise => {
+
+        (exercise.muscles?.primary || []).forEach(item =>
+            muscles.add(item)
+        );
+
+        (exercise.muscles?.secondary || []).forEach(item =>
+            muscles.add(item)
+        );
+
+        (exercise.equipment || []).forEach(item =>
+            equipment.add(item)
+        );
+
+        if (exercise.level) {
+            difficulties.add(exercise.level);
+        }
+
+    });
+
+    return {
+        muscles: [...muscles].sort(),
+        equipment: [...equipment].sort(),
+        difficulties: [...difficulties].sort()
+    };
+}
+
+function createBrowserSelect(label, options, value, onChange) {
+
+    const wrapper = createElement(
+        "label",
+        "workout-browser-filter"
+    );
+
+    wrapper.appendChild(createElement(
+        "span",
+        "",
+        label
+    ));
+
+    const select = createElement("select");
+
+    const defaultOption = createElement(
+        "option",
+        "",
+        "All " + label
+    );
+
+    defaultOption.value = "";
+
+    select.appendChild(defaultOption);
+
+    options.forEach(option => {
+
+        const item = createElement(
+            "option",
+            "",
+            option
+        );
+
+        item.value = option;
+
+        select.appendChild(item);
+
+    });
+
+    select.value = value;
+
+    select.addEventListener("change", () => {
+        onChange(select.value);
+    });
+
+    wrapper.appendChild(select);
+
+    return wrapper;
+}
+
+function renderExerciseBrowser() {
+
+    currentView = "exercise-browser";
+    selectedCategory = null;
+
+    const allExercises = ExerciseLibrary.getAll();
+    const options = getBrowserFilterOptions(allExercises);
+
+    contentElement.replaceChildren();
+
+    contentElement.appendChild(createWorkoutHeader(
+        "Exercise Browser",
+        "Find the right movement for your training."
+    ));
+
+    /* SEARCH */
+
+    const searchWrapper = createElement(
+        "div",
+        "workout-browser-search"
+    );
+
+    const searchIcon = createElement(
+        "span",
+        "",
+        "⌕"
+    );
+
+    const searchInput = createElement("input");
+
+    searchInput.type = "search";
+    searchInput.placeholder = "Search exercises...";
+    searchInput.value = browserSearchQuery;
+
+    searchWrapper.appendChild(searchIcon);
+    searchWrapper.appendChild(searchInput);
+
+    contentElement.appendChild(searchWrapper);
+
+    /* FILTERS */
+
+    const filterGrid = createElement(
+        "div",
+        "workout-browser-filter-grid"
+    );
+
+    filterGrid.appendChild(createBrowserSelect(
+        "Muscle",
+        options.muscles,
+        browserFilters.muscle,
+        value => {
+            browserFilters.muscle = value;
+            updateResults();
+        }
+    ));
+
+    filterGrid.appendChild(createBrowserSelect(
+        "Equipment",
+        options.equipment,
+        browserFilters.equipment,
+        value => {
+            browserFilters.equipment = value;
+            updateResults();
+        }
+    ));
+
+    filterGrid.appendChild(createBrowserSelect(
+        "Difficulty",
+        options.difficulties,
+        browserFilters.difficulty,
+        value => {
+            browserFilters.difficulty = value;
+            updateResults();
+        }
+    ));
+
+    contentElement.appendChild(filterGrid);
+
+    /* RESULTS */
+
+    const resultsHeader = createElement(
+        "div",
+        "workout-browser-results-header"
+    );
+
+    const resultsTitle = createElement(
+        "h3",
+        "",
+        "Exercise Results"
+    );
+
+    const resultsCount = createElement(
+        "span",
+        "workout-exercise-count"
+    );
+
+    resultsHeader.appendChild(resultsTitle);
+    resultsHeader.appendChild(resultsCount);
+
+    contentElement.appendChild(resultsHeader);
+
+    const resultsContainer = createElement(
+        "div",
+        "workout-exercise-list"
+    );
+
+    contentElement.appendChild(resultsContainer);
+
+    function updateResults() {
+
+        const query = browserSearchQuery.trim().toLowerCase();
+
+        const filtered = allExercises.filter(exercise => {
+
+            const nameMatches =
+                exercise.name.toLowerCase().includes(query) ||
+                (exercise.aliases || []).some(alias =>
+                    alias.toLowerCase().includes(query)
+                );
+
+            const primary = exercise.muscles?.primary || [];
+            const secondary = exercise.muscles?.secondary || [];
+
+            const muscleMatches =
+                !browserFilters.muscle ||
+                primary.includes(browserFilters.muscle) ||
+                secondary.includes(browserFilters.muscle);
+
+            const equipmentMatches =
+                !browserFilters.equipment ||
+                (exercise.equipment || []).includes(
+                    browserFilters.equipment
+                );
+
+            const difficultyMatches =
+                !browserFilters.difficulty ||
+                exercise.level === browserFilters.difficulty;
+
+            return (
+                nameMatches &&
+                muscleMatches &&
+                equipmentMatches &&
+                difficultyMatches
+            );
+
+        });
+
+        resultsContainer.replaceChildren();
+
+        resultsCount.textContent =
+            filtered.length + " exercises";
+
+        if (filtered.length === 0) {
+
+            resultsContainer.appendChild(createElement(
+                "p",
+                "workout-empty-state",
+                "No matching exercises found. Try changing your search or filters."
+            ));
+
+            return;
+        }
+
+        filtered.forEach(exercise => {
+
+            resultsContainer.appendChild(
+                createExerciseCard(exercise)
+            );
+
+        });
+    }
+
+    searchInput.addEventListener("input", () => {
+
+        browserSearchQuery = searchInput.value;
+
+        updateResults();
+
+    });
+
+    updateResults();
+}
+
     /* ========================================
        WORKOUT CATEGORY SCREEN
     ======================================== */
