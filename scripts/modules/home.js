@@ -522,16 +522,3 @@ window.previousTrack = HomeModule.previousTrack;
 window.togglePlay = HomeModule.togglePlay;
 
 
-/* ========================================
-   PAGE INITIALIZATION
-======================================== */
-
-if (document.readyState === "loading") {
-    document.addEventListener(
-        "DOMContentLoaded",
-        HomeModule.initialize,
-        { once: true }
-    );
-} else {
-    HomeModule.initialize();
-}
