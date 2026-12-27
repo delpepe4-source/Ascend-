@@ -48,16 +48,30 @@ function findExerciseInstructions(exerciseId) {
 
     function search(group) {
 
-        if (
-            !group ||
-            typeof group !== "object" ||
-            visited.has(group)
-        ) {
+        if (!group || visited.has(group)) {
+            return null;
+        }
+
+        if (typeof group === "function") {
+            return null;
+        }
+
+        if (typeof group !== "object") {
             return null;
         }
 
         visited.add(group);
 
+        // Support instruction modules using getById()
+        if (typeof group.getById === "function") {
+
+            const result = group.getById(exerciseId);
+
+            if (result) return result;
+
+        }
+
+        // Support ordinary exercise objects
         if (
             Object.prototype.hasOwnProperty.call(
                 group,
@@ -67,6 +81,7 @@ function findExerciseInstructions(exerciseId) {
             return group[exerciseId];
         }
 
+        // Search nested instruction groups
         for (const value of Object.values(group)) {
 
             const result = search(value);
@@ -80,7 +95,6 @@ function findExerciseInstructions(exerciseId) {
 
     return search(root);
 }
-   
     /* ========================================
        MOTION HERO
     ======================================== */
