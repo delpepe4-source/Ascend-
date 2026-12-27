@@ -13,31 +13,42 @@ body {
     padding: 22px;
 }
 h1 { color: #a8b89d; }
-h2 { font-size: 17px; margin-bottom: 8px; }
 .card {
     background: #252a26;
     padding: 15px;
     margin: 14px 0;
     border-radius: 10px;
 }
-.count {
-    color: #a8b89d;
+h2 { font-size: 17px; }
+.count { color: #a8b89d; }
+.item {
+    border-top: 1px solid #414740;
+    padding: 9px 0;
     font-size: 13px;
 }
-.names {
-    font-size: 13px;
-    line-height: 1.8;
-    color: #d2d0c8;
+.meta {
+    display: block;
+    color: #aaa;
+    font-size: 11px;
+    margin-top: 4px;
 }
-.pass { color: #9bd49b; }
-.fail { color: #ff9999; }
+button {
+    background: #a8b89d;
+    color: #171a18;
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-weight: bold;
+}
 </style>
 </head>
 <body>
 
 <h1>ASCEND Category Audit</h1>
-<p>Reviewing actual exercise assignments.</p>
-<div id="results">Loading exercise library...</div>
+<p>Reviewing refined exercise assignments.</p>
+
+<button onclick="runAudit()">Refresh Audit</button>
+<div id="results">Loading...</div>
 
 <script src="scripts/core/exercise-cache.js"></script>
 <script src="scripts/data/exercise-library.js"></script>
@@ -48,19 +59,17 @@ async function runAudit() {
 
     const results = document.getElementById("results");
 
+    results.textContent = "Loading exercise library...";
+
     try {
 
         await ExerciseLibrary.load();
 
-        if (!ExerciseCategories.isReady()) {
-            throw new Error("Category module is not ready.");
-        }
-
         results.innerHTML = "";
 
-        const allExercises = ExerciseLibrary.getAll();
+        const exercises = ExerciseLibrary.getAll();
 
-        function addCard(title, detail, names) {
+        function createCard(title, count) {
 
             const card = document.createElement("section");
             card.className = "card";
@@ -68,65 +77,91 @@ async function runAudit() {
             const heading = document.createElement("h2");
             heading.textContent = title;
 
-            const count = document.createElement("p");
-            count.className = "count";
-            count.textContent = detail;
-
-            const list = document.createElement("p");
-            list.className = "names";
-            list.textContent = names;
+            const total = document.createElement("p");
+            total.className = "count";
+            total.textContent = count;
 
             card.appendChild(heading);
-            card.appendChild(count);
-            card.appendChild(list);
+            card.appendChild(total);
 
             results.appendChild(card);
+
+            return card;
         }
 
-        addCard(
-            "Exercise library",
-            allExercises.length + " exercises loaded",
-            "Repository connection successful."
+        createCard(
+            "Exercise Library",
+            exercises.length + " exercises loaded."
         );
 
-        const categories = ExerciseCategories.getAll();
+        ExerciseCategories.getAll().forEach(category => {
 
-        categories.forEach(category => {
-
-            const exercises =
+            const list =
                 ExerciseCategories.getByCategory(category.id);
 
-            addCard(
+            const card = createCard(
                 category.name,
-                exercises.length + " exercises",
-                exercises.length
-                    ? exercises.map(item => item.name).join(" • ")
-                    : "No exercises assigned."
+                list.length + " exercises"
             );
 
+            list.slice(0, 25).forEach(exercise => {
+
+                const item = document.createElement("div");
+                item.className = "item";
+
+                const name = document.createElement("strong");
+                name.textContent = exercise.name;
+
+                const meta = document.createElement("span");
+                meta.className = "meta";
+
+                meta.textContent =
+                    "Primary: " +
+                    (exercise.muscles?.primary || []).join(", ") +
+                    " | Pattern: " +
+                    exercise.movementPattern +
+                    " | Type: " +
+                    exercise.category +
+                    " | Warm-up: " +
+                    exercise.isWarmUp;
+
+                item.appendChild(name);
+                item.appendChild(meta);
+
+                card.appendChild(item);
+
+            });
+
+            if (list.length > 25) {
+
+                const more = document.createElement("p");
+                more.textContent =
+                    "And " + (list.length - 25) + " more...";
+
+                card.appendChild(more);
+            }
         });
 
-        // Calculate uncategorized exercises directly.
-        const unassigned = allExercises.filter(exercise => {
+        const unassigned =
+            ExerciseCategories.getUncategorized();
 
-            return ExerciseCategories
-                .getCategoryIdsForExercise(exercise)
-                .length === 0;
-
-        });
-
-        addCard(
-            "Uncategorized exercises",
-            unassigned.length + " exercises",
-            unassigned.length
-                ? unassigned.map(item => item.name).join(" • ")
-                : "All exercises have at least one category."
+        const unassignedCard = createCard(
+            "Uncategorized Exercises",
+            unassigned.length + " exercises"
         );
 
-        addCard(
-            "Audit status",
-            "Completed",
-            "Review the category assignments above before approving the interface."
+        unassigned.slice(0, 25).forEach(exercise => {
+
+            const item = document.createElement("div");
+            item.className = "item";
+            item.textContent = exercise.name;
+
+            unassignedCard.appendChild(item);
+        });
+
+        const summary = createCard(
+            "Audit Complete",
+            "Review the category samples before approving the interface."
         );
 
     } catch (error) {
