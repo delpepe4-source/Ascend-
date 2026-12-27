@@ -754,9 +754,7 @@ const MotionModule = (() => {
 
     function handleScreenNavigation(event) {
 
-        const screenButton = event.target.closest(
-            "[data-screen], [data-action='go-home']"
-        );
+        const screenButton = event.target.closest("[data-screen]");
 
         if (!screenButton) return;
 
