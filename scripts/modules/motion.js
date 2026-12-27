@@ -878,15 +878,16 @@ const MotionModule = (() => {
        PUBLIC API
     ======================================== */
 
-    return {
-        initialize,
-        render,
-        destroy,
+ return {
+    initialize,
+    render,
+    destroy,
+    handleBack,
 
-        isInitialized() {
-            return isInitialized;
-        }
-    };
+    isInitialized() {
+        return isInitialized;
+    }
+};
 
 })();
 
