@@ -8,8 +8,6 @@ const HomeModule = (() => {
 
     /* =====================================
        1. MUSIC LIBRARY
-       Add audio sources in the src field
-       whenever music is ready to connect.
     ===================================== */
 
     const tracks = [
@@ -39,8 +37,10 @@ const HomeModule = (() => {
 
     let audio = null;
     let eventHandler = null;
+    let unsubscribeStateChange = null;
 
     const boundElements = [];
+
 
     /* =====================================
        2. DAILY THOUGHTS
@@ -58,6 +58,7 @@ const HomeModule = (() => {
 
     function getDailyThought() {
         const today = new Date();
+
         const dayNumber = Math.floor(
             Date.UTC(
                 today.getFullYear(),
@@ -81,6 +82,7 @@ const HomeModule = (() => {
 
         thoughtElement.textContent = getDailyThought();
     }
+
 
     /* =====================================
        3. MUSIC PLAYER ENGINE
@@ -171,7 +173,6 @@ const HomeModule = (() => {
         }
 
         setMusicStatus("");
-
         updatePlayButton();
     }
 
@@ -190,7 +191,10 @@ const HomeModule = (() => {
         }
 
         try {
-            if (audio.src !== new URL(track.src, document.baseURI).href) {
+            if (
+                audio.src !==
+                new URL(track.src, document.baseURI).href
+            ) {
                 audio.src = track.src;
             }
 
@@ -202,7 +206,9 @@ const HomeModule = (() => {
             isPlaying = false;
             updatePlayButton();
 
-            setMusicStatus("Playback could not start. Please try again.");
+            setMusicStatus(
+                "Playback could not start. Please try again."
+            );
 
             console.warn("ASCEND Music:", error);
         }
@@ -255,6 +261,7 @@ const HomeModule = (() => {
         }
     }
 
+
     /* =====================================
        4. TODAY'S RHYTHM
     ===================================== */
@@ -271,6 +278,14 @@ const HomeModule = (() => {
         return null;
     }
 
+    function getLocalDateString(date = new Date()) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
     function renderTodaysRhythm() {
         const container = document.querySelector(
             "[data-todays-rhythm]"
@@ -284,7 +299,7 @@ const HomeModule = (() => {
             return;
         }
 
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getLocalDateString();
 
         const todaysActivities = rhythm.schedule.filter(activity => {
             return !activity.date || activity.date === today;
@@ -304,24 +319,40 @@ const HomeModule = (() => {
 
         todaysActivities.forEach(activity => {
             const item = document.createElement("div");
-            item.className = "home-rhythm-item";
+            item.className = "schedule-item";
 
             const time = document.createElement("span");
-            time.className = "home-rhythm-time";
+            time.className = "schedule-time";
             time.textContent = activity.time || "";
 
-            const name = document.createElement("span");
-            name.className = "home-rhythm-name";
+            const info = document.createElement("div");
+            info.className = "schedule-info";
+
+            const name = document.createElement("h3");
             name.textContent =
                 activity.title ||
                 activity.name ||
                 activity.activity ||
                 "Scheduled activity";
 
-            item.append(time, name);
+            info.appendChild(name);
+
+            if (activity.description) {
+                const description = document.createElement("p");
+                description.textContent = activity.description;
+                info.appendChild(description);
+            }
+
+            const dot = document.createElement("span");
+            dot.className = "schedule-dot";
+            dot.setAttribute("aria-hidden", "true");
+
+            item.append(time, info, dot);
+
             container.appendChild(item);
         });
     }
+
 
     /* =====================================
        5. SHARED STATE EVENTS
@@ -338,23 +369,31 @@ const HomeModule = (() => {
     function subscribeToEvents() {
         if (
             typeof onEvent === "function" &&
-            !eventHandler
+            !unsubscribeStateChange
         ) {
             eventHandler = handleStateChange;
-            onEvent("state:changed", eventHandler);
+
+            unsubscribeStateChange = onEvent(
+                "state:changed",
+                eventHandler
+            );
         }
     }
 
     function unsubscribeFromEvents() {
-        if (
+        if (typeof unsubscribeStateChange === "function") {
+            unsubscribeStateChange();
+        } else if (
             eventHandler &&
             typeof offEvent === "function"
         ) {
             offEvent("state:changed", eventHandler);
         }
 
+        unsubscribeStateChange = null;
         eventHandler = null;
     }
+
 
     /* =====================================
        6. HOME BUTTON CONNECTIONS
@@ -390,6 +429,7 @@ const HomeModule = (() => {
         );
     }
 
+
     /* =====================================
        7. INITIALIZATION
     ===================================== */
@@ -418,6 +458,7 @@ const HomeModule = (() => {
         console.log("ASCEND Home module initialized.");
     }
 
+
     /* =====================================
        8. CLEANUP
     ===================================== */
@@ -443,6 +484,7 @@ const HomeModule = (() => {
         isInitialized = false;
     }
 
+
     /* =====================================
        9. PUBLIC MODULE API
     ===================================== */
@@ -462,6 +504,7 @@ const HomeModule = (() => {
         renderTodaysRhythm,
 
         getCurrentTrack: () => tracks[currentTrack],
+
         getTracks: () => tracks.map(track => ({ ...track }))
     };
 
