@@ -645,7 +645,7 @@ function renderExerciseBrowser() {
             return (
                 nameMatches &&
                 muscleMatches &&
-                equipmentMatches &&
+                equipmentMatches
             );
 
         });
