@@ -673,6 +673,33 @@ const MotionModule = (() => {
     }
 
     /* ========================================
+       MOTION INTERNAL BACK NAVIGATION
+    ======================================== */
+
+    function handleBack() {
+
+        if (currentView === "exercise-list") {
+
+            renderWorkoutScreen();
+            return true;
+
+        }
+
+        if (currentView === "workouts") {
+
+            workoutLoadToken++;
+            selectedCategory = null;
+            currentView = "home";
+
+            renderMotionHome();
+            return true;
+
+        }
+
+        return false;
+    }
+
+    /* ========================================
        MOTION ACTIONS
     ======================================== */
 
