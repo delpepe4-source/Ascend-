@@ -52,6 +52,11 @@ const AscendApp = (() => {
                 typeof MotionModule.initialize === "function"
             ) {
                 MotionModule.initialize();
+
+               console.log(
+    "ASCEND Motion ready:",
+    MotionModule.isInitialized()
+);
             }
 
             isStarted = true;
