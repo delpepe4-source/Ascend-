@@ -429,91 +429,136 @@ const MotionModule = (() => {
        WORKOUT CATEGORY SCREEN
     ======================================== */
 
-    async function renderWorkoutScreen() {
+    
+async function renderWorkoutScreen() {
 
-        currentView = "workouts";
-        selectedCategory = null;
+    currentView = "workouts";
+    selectedCategory = null;
 
-        const token = ++workoutLoadToken;
+    const token = ++workoutLoadToken;
 
-        renderWorkoutLoading();
+    renderWorkoutLoading();
 
-        try {
+    try {
 
-            if (
-                typeof ExerciseLibrary === "undefined" ||
-                typeof ExerciseCategoryMap === "undefined"
-            ) {
-                throw new Error(
-                    "Workout library modules are unavailable."
-                );
-            }
+        if (
+            typeof ExerciseLibrary === "undefined" ||
+            typeof ExerciseCategoryMap === "undefined"
+        ) {
+            throw new Error(
+                "Workout library modules are unavailable."
+            );
+        }
 
-            await ExerciseLibrary.load();
+        await ExerciseLibrary.load();
 
-            if (
-                token !== workoutLoadToken ||
-                currentView !== "workouts"
-            ) {
-                return;
-            }
+        if (
+            token !== workoutLoadToken ||
+            currentView !== "workouts"
+        ) {
+            return;
+        }
 
-            const categories = getWorkoutCategories();
+        const categories = getWorkoutCategories();
 
-            const grid = createElement(
-                "div",
-                "workout-category-grid"
+        /* EXERCISE BROWSER ENTRY */
+
+        const browserEntry = createElement(
+            "button",
+            "workout-browser-entry"
+        );
+
+        browserEntry.type = "button";
+        browserEntry.dataset.motionAction = "open-exercise-browser";
+
+        const browserContent = createElement(
+            "div",
+            "workout-browser-content"
+        );
+
+        browserContent.appendChild(createElement(
+            "span",
+            "workout-browser-eyebrow",
+            "EXPLORE"
+        ));
+
+        browserContent.appendChild(createElement(
+            "h3",
+            "workout-browser-title",
+            "Exercise Browser"
+        ));
+
+        browserContent.appendChild(createElement(
+            "p",
+            "workout-browser-description",
+            "Search and discover exercises from the entire library."
+        ));
+
+        browserEntry.appendChild(browserContent);
+
+        browserEntry.appendChild(createElement(
+            "span",
+            "workout-browser-arrow",
+            "→"
+        ));
+
+        /* WORKOUT CATEGORY GRID */
+
+        const grid = createElement(
+            "div",
+            "workout-category-grid"
+        );
+
+        categories.forEach(category => {
+
+            const exercises = getCategoryExercises(category);
+            const previewExercise = exercises[0] || null;
+
+            grid.appendChild(
+                createWorkoutCategoryCard(
+                    category,
+                    previewExercise
+                )
             );
 
-            categories.forEach(category => {
+        });
 
-                const exercises = getCategoryExercises(category);
-                const previewExercise = exercises[0] || null;
+        /* DISPLAY SCREEN */
 
-                grid.appendChild(
-                    createWorkoutCategoryCard(
-                        category,
-                        previewExercise
-                    )
-                );
+        contentElement.replaceChildren();
 
-            });
+        contentElement.appendChild(createWorkoutHeader(
+            "Choose your workout.",
+            "Explore exercises and find the right movement for your training."
+        ));
 
-            contentElement.replaceChildren();
+        contentElement.appendChild(browserEntry);
+        contentElement.appendChild(grid);
 
-            contentElement.appendChild(createWorkoutHeader(
-                "Choose your workout.",
-                "Explore exercises and find the right movement for your training.",
-                "back-to-motion",
-                "←  BACK TO MOTION"
-            ));
+    } catch (error) {
 
-            contentElement.appendChild(grid);
+        console.error(
+            "ASCEND Workout: Could not display categories.",
+            error
+        );
 
-        } catch (error) {
+        if (
+            token !== workoutLoadToken ||
+            currentView !== "workouts"
+        ) {
+            return;
+        }
 
-            console.error(
-                "ASCEND Workout: Could not display categories.",
-                error
-            );
+        const loadingMessage = contentElement.querySelector(
+            ".workout-loading"
+        );
 
-            if (
-                token !== workoutLoadToken ||
-                currentView !== "workouts"
-            ) {
-                return;
-            }
-
-            const loadingMessage = contentElement.querySelector(
-                ".workout-loading"
-            );
-
-            if (loadingMessage) {
-                loadingMessage.textContent =
-                    "We couldn't load your exercises. Please try again.";
-            }
+        if (loadingMessage) {
+            loadingMessage.textContent =
+                "We couldn't load your exercises. Please try again.";
         }
     }
+}
 
     /* ========================================
        CATEGORY EXERCISE LIST
