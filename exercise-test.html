@@ -52,17 +52,42 @@ async function runAudit() {
 
         await ExerciseLibrary.load();
 
+        if (!ExerciseCategories.isReady()) {
+            throw new Error("Category module is not ready.");
+        }
+
         results.innerHTML = "";
 
-        const total = ExerciseLibrary.getAll().length;
+        const allExercises = ExerciseLibrary.getAll();
 
-        const heading = document.createElement("div");
-        heading.className = "card";
-        heading.innerHTML =
-            "<strong class='pass'>Library loaded successfully</strong>" +
-            "<p>" + total + " exercises available.</p>";
+        function addCard(title, detail, names) {
 
-        results.appendChild(heading);
+            const card = document.createElement("section");
+            card.className = "card";
+
+            const heading = document.createElement("h2");
+            heading.textContent = title;
+
+            const count = document.createElement("p");
+            count.className = "count";
+            count.textContent = detail;
+
+            const list = document.createElement("p");
+            list.className = "names";
+            list.textContent = names;
+
+            card.appendChild(heading);
+            card.appendChild(count);
+            card.appendChild(list);
+
+            results.appendChild(card);
+        }
+
+        addCard(
+            "Exercise library",
+            allExercises.length + " exercises loaded",
+            "Repository connection successful."
+        );
 
         const categories = ExerciseCategories.getAll();
 
@@ -71,55 +96,38 @@ async function runAudit() {
             const exercises =
                 ExerciseCategories.getByCategory(category.id);
 
-            const card = document.createElement("section");
-            card.className = "card";
+            addCard(
+                category.name,
+                exercises.length + " exercises",
+                exercises.length
+                    ? exercises.map(item => item.name).join(" • ")
+                    : "No exercises assigned."
+            );
 
-            const title = document.createElement("h2");
-            title.textContent = category.name;
-
-            const count = document.createElement("p");
-            count.className = "count";
-            count.textContent =
-                exercises.length + " exercises";
-
-            const names = document.createElement("p");
-            names.className = "names";
-
-            names.textContent = exercises.length
-                ? exercises.map(item => item.name).join(" • ")
-                : "No exercises assigned.";
-
-            card.appendChild(title);
-            card.appendChild(count);
-            card.appendChild(names);
-
-            results.appendChild(card);
         });
 
-        const unassigned =
-            ExerciseCategories.getUncategorized();
+        // Calculate uncategorized exercises directly.
+        const unassigned = allExercises.filter(exercise => {
 
-        const audit = document.createElement("div");
-        audit.className = "card";
+            return ExerciseCategories
+                .getCategoryIdsForExercise(exercise)
+                .length === 0;
 
-        const auditTitle = document.createElement("h2");
-        auditTitle.textContent = "Uncategorized exercises";
+        });
 
-        const auditCount = document.createElement("p");
-        auditCount.textContent =
-            unassigned.length + " exercises";
+        addCard(
+            "Uncategorized exercises",
+            unassigned.length + " exercises",
+            unassigned.length
+                ? unassigned.map(item => item.name).join(" • ")
+                : "All exercises have at least one category."
+        );
 
-        const auditNames = document.createElement("p");
-        auditNames.className = "names";
-        auditNames.textContent = unassigned.length
-            ? unassigned.map(item => item.name).join(" • ")
-            : "All exercises have at least one category.";
-
-        audit.appendChild(auditTitle);
-        audit.appendChild(auditCount);
-        audit.appendChild(auditNames);
-
-        results.appendChild(audit);
+        addCard(
+            "Audit status",
+            "Completed",
+            "Review the category assignments above before approving the interface."
+        );
 
     } catch (error) {
 
