@@ -642,15 +642,10 @@ function renderExerciseBrowser() {
                     browserFilters.equipment
                 );
 
-            const difficultyMatches =
-                !browserFilters.difficulty ||
-                exercise.level === browserFilters.difficulty;
-
             return (
                 nameMatches &&
                 muscleMatches &&
                 equipmentMatches &&
-                difficultyMatches
             );
 
         });
