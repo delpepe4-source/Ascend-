@@ -12,6 +12,7 @@ const MotionModule = (() => {
     let currentView = "home";
     let selectedCategory = null;
     let selectedExercise = null;
+    let exerciseReturnView = "exercise-browser";
     let workoutLoadToken = 0;
     let browserSearchQuery = "";
     let browserFilters = {
