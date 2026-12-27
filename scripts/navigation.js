@@ -91,12 +91,31 @@ const NavigationModule = (() => {
         }
 
         if (destination === "home") {
-            showHome();
+
+    showHome();
+
+} else {
+
+    titleElement.textContent = screens[destination];
+    showInternalScreen();
+
+    if (destination === "motion") {
+
+        if (
+            window.MotionModule &&
+            typeof window.MotionModule.render === "function"
+        ) {
+            window.MotionModule.render();
         } else {
-            titleElement.textContent = screens[destination];
             renderPlaceholder(destination);
-            showInternalScreen();
         }
+
+    } else {
+
+        renderPlaceholder(destination);
+
+    }
+}
 
         return true;
     }
