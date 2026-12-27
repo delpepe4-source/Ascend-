@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCEND Exercise Test</title>
+<style>
+body {
+  background: #171a18;
+  color: #f1eee5;
+  font-family: Arial, sans-serif;
+  padding: 24px;
+}
+h1 { color: #a8b89d; }
+.result {
+  padding: 14px;
+  margin: 12px 0;
+  background: #252a26;
+  border-radius: 10px;
+}
+.pass { color: #9bd49b; }
+.fail { color: #ff9999; }
+img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<h1>ASCEND Exercise Test</h1>
+<p>Checking repository connection...</p>
+<div id="results"></div>
+
+<script src="scripts/core/exercise-cache.js"></script>
+<script src="scripts/data/exercise-library.js"></script>
+
+<script>
+const results = document.getElementById("results");
+
+function report(label, success, detail = "") {
+  const item = document.createElement("div");
+  item.className = "result";
+
+  const status = document.createElement("strong");
+  status.className = success ? "pass" : "fail";
+  status.textContent = (success ? "PASS — " : "FAIL — ") + label;
+
+  item.appendChild(status);
+
+  if (detail) {
+    const description = document.createElement("p");
+    description.textContent = detail;
+    item.appendChild(description);
+  }
+
+  results.appendChild(item);
+}
+
+async function runTest() {
+
+  try {
+
+    const exercises = await ExerciseLibrary.load();
+
+    report(
+      "Exercise library",
+      exercises.length === 415,
+      exercises.length + " exercises loaded."
+    );
+
+    const exercise = ExerciseLibrary.getById("ab-wheel-rollout");
+
+    report(
+      "Exercise lookup",
+      !!exercise,
+      exercise ? exercise.name : "Exercise not found."
+    );
+
+    if (!exercise) return;
+
+    const imageURL = await ExerciseLibrary.getImage(
+      exercise,
+      "start"
+    );
+
+    const image = document.createElement("img");
+    image.src = imageURL;
+    image.alt = exercise.name;
+
+    image.onload = () => {
+      report("Illustration download", true, "Start image loaded.");
+    };
+
+    image.onerror = () => {
+      report("Illustration download", false, "Image could not display.");
+    };
+
+    results.appendChild(image);
+
+    const stats = await ExerciseCache.getStats();
+
+    report(
+      "Image cache",
+      stats.imageCount > 0,
+      stats.imageCount + " cached images."
+    );
+
+  } catch (error) {
+
+    report("Integration", false, error.message);
+    console.error(error);
+
+  }
+}
+
+runTest();
+</script>
+
+</body>
+</html>
