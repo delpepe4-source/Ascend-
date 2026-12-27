@@ -389,9 +389,13 @@ function findExerciseInstructions(exerciseId) {
     function createExerciseCard(exercise) {
 
         const card = createElement(
-            "article",
-            "workout-exercise-card"
-        );
+    "button",
+    "workout-exercise-card"
+);
+
+card.type = "button";
+card.dataset.motionAction = "open-exercise";
+card.dataset.exerciseId = exercise.id;
 
         const imageContainer = createElement(
             "div",
