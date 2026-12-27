@@ -1463,7 +1463,8 @@ if (action === "open-exercise") {
 
                 currentView = "home";
                 selectedCategory = null;
-                workoutLoadToken++;
+                selectedExercise = null;
+               workoutLoadToken++;
 
                 render();
 
@@ -1559,8 +1560,9 @@ if (action === "open-exercise") {
         isInitialized = false;
         currentView = "home";
         selectedCategory = null;
-
-        internalElement = null;
+         selectedExercise = null;
+       
+       internalElement = null;
         contentElement = null;
 
         console.log("ASCEND Motion: Destroyed.");
