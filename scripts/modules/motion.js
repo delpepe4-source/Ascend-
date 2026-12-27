@@ -584,16 +584,6 @@ function renderExerciseBrowser() {
         }
     ));
 
-    filterGrid.appendChild(createBrowserSelect(
-        "Difficulty",
-        options.difficulties,
-        browserFilters.difficulty,
-        value => {
-            browserFilters.difficulty = value;
-            updateResults();
-        }
-    ));
-
     contentElement.appendChild(filterGrid);
 
     /* RESULTS */
