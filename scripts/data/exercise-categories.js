@@ -1,7 +1,7 @@
 
 /* ========================================
    ASCEND - EXERCISE CATEGORIES
-   Refined classification rules
+   Refined exercise classification
 ======================================== */
 
 const ExerciseCategories = (() => {
@@ -34,112 +34,120 @@ const ExerciseCategories = (() => {
         }
     ];
 
-    const UPPER_MUSCLES = new Set([
-        "chest",
-        "shoulders",
-        "triceps",
-        "biceps",
-        "forearms",
-        "lats",
-        "back",
-        "traps",
-        "lower_back",
-        "neck"
+    const UPPER = new Set([
+        "chest", "shoulders", "triceps", "biceps",
+        "forearms", "lats", "back", "traps",
+        "lower_back", "neck"
     ]);
 
-    const LOWER_MUSCLES = new Set([
-        "glutes",
-        "quads",
-        "hamstrings",
-        "calves",
-        "tibialis"
+    const LOWER = new Set([
+        "glutes", "quads", "hamstrings",
+        "calves", "tibialis"
     ]);
 
-    const CORE_MUSCLES = new Set([
-        "core",
-        "obliques"
+    const CORE = new Set([
+        "core", "obliques"
     ]);
 
-    const FULL_BODY_CATEGORIES = new Set([
-        "compound",
-        "conditioning"
+    const FULL_BODY_PATTERNS = new Set([
+        "squat", "hinge", "lunge", "carry", "plyo"
     ]);
 
-    const MOBILITY_CATEGORIES = new Set([
-        "mobility",
+    const STRETCH_CATEGORIES = new Set([
         "stretch"
     ]);
 
-    const MOBILITY_PATTERNS = new Set([
-        "mobility",
-        "stretch"
+    const MOBILITY_EXCLUSIONS = new Set([
+        "calf-raises",
+        "dumbbell-calf-raise",
+        "seated-calf-raise",
+        "seated-calf-raise-machine",
+        "single-leg-calf-raise",
+        "smith-machine-calf-raise",
+        "standing-calf-raise-machine"
     ]);
 
-    function getPrimaryMuscles(exercise) {
+    function primaryMuscles(exercise) {
         return new Set(exercise?.muscles?.primary || []);
     }
 
-    function hasMuscleGroup(muscles, group) {
+    function containsAny(muscles, group) {
+        return [...muscles].some(muscle => group.has(muscle));
+    }
 
-        for (const muscle of muscles) {
-            if (group.has(muscle)) return true;
-        }
+    function isStretchOrMobility(exercise) {
 
-        return false;
+        return (
+            exercise.category === "stretch" ||
+            exercise.category === "mobility" ||
+            exercise.movementPattern === "stretch" ||
+            exercise.movementPattern === "mobility"
+        );
+    }
+
+    function isStrengthEligible(exercise) {
+
+        if (exercise.isWarmUp === true) return false;
+
+        if (isStretchOrMobility(exercise)) return false;
+
+        return true;
     }
 
     function getCategoryIdsForExercise(exercise) {
 
         if (!exercise) return [];
 
-        const muscles = getPrimaryMuscles(exercise);
+        const muscles = primaryMuscles(exercise);
 
-        const hasUpper = hasMuscleGroup(
-            muscles,
-            UPPER_MUSCLES
-        );
-
-        const hasLower = hasMuscleGroup(
-            muscles,
-            LOWER_MUSCLES
-        );
-
-        const hasCore = hasMuscleGroup(
-            muscles,
-            CORE_MUSCLES
-        );
+        const hasUpper = containsAny(muscles, UPPER);
+        const hasLower = containsAny(muscles, LOWER);
+        const hasCore = containsAny(muscles, CORE);
 
         const categories = [];
 
-        // A full-body exercise must have primary
-        // upper and lower muscle involvement.
-        // Compound and conditioning movements qualify.
+        if (isStrengthEligible(exercise)) {
+
+            if (
+                hasUpper &&
+                hasLower &&
+                ["compound", "conditioning"].includes(exercise.category) &&
+                FULL_BODY_PATTERNS.has(exercise.movementPattern)
+            ) {
+                categories.push("full-body");
+            }
+
+            if (hasUpper) {
+                categories.push("upper-body");
+            }
+
+            if (hasLower) {
+                categories.push("lower-body");
+            }
+
+            if (hasCore) {
+                categories.push("core");
+            }
+        }
+
+        const isExplicitStretch =
+            STRETCH_CATEGORIES.has(exercise.category) ||
+            exercise.movementPattern === "stretch";
+
+        const isMobility =
+            exercise.category === "mobility" ||
+            exercise.movementPattern === "mobility";
+
+        const isExcludedMobility =
+            MOBILITY_EXCLUSIONS.has(exercise.id);
+
         if (
-            hasUpper &&
-            hasLower &&
+            isExplicitStretch ||
             (
-                FULL_BODY_CATEGORIES.has(exercise.category) ||
-                exercise.movementPattern === "plyo"
+                isMobility &&
+                !isExcludedMobility &&
+                exercise.isWarmUp !== true
             )
-        ) {
-            categories.push("full-body");
-        }
-
-        if (hasUpper) {
-            categories.push("upper-body");
-        }
-
-        if (hasLower) {
-            categories.push("lower-body");
-        }
-
-        if (hasCore) {
-            categories.push("core");
-        }
-
-        if (
-            MOBILITY_CATEGORIES.has(exercise.category) ||
-            MOBILITY_PATTERNS.has(exercise.movementPattern)
         ) {
             categories.push("flexibility");
         }
@@ -151,11 +159,9 @@ const ExerciseCategories = (() => {
 
         if (!ExerciseLibrary.isReady()) return [];
 
-        const valid = DEFINITIONS.some(
-            category => category.id === categoryId
-        );
-
-        if (!valid) return [];
+        if (!DEFINITIONS.some(item => item.id === categoryId)) {
+            return [];
+        }
 
         return ExerciseLibrary.getAll()
             .filter(exercise =>
@@ -167,20 +173,6 @@ const ExerciseCategories = (() => {
             );
     }
 
-    function getCategory(categoryId) {
-
-        const definition = DEFINITIONS.find(
-            category => category.id === categoryId
-        );
-
-        if (!definition) return null;
-
-        return {
-            ...definition,
-            count: getByCategory(categoryId).length
-        };
-    }
-
     function getAll() {
 
         return DEFINITIONS.map(category => ({
@@ -189,8 +181,21 @@ const ExerciseCategories = (() => {
         }));
     }
 
-    function getCounts() {
+    function getCategory(categoryId) {
 
+        const category = DEFINITIONS.find(
+            item => item.id === categoryId
+        );
+
+        if (!category) return null;
+
+        return {
+            ...category,
+            count: getByCategory(categoryId).length
+        };
+    }
+
+    function getCounts() {
         return getAll().map(category => ({
             id: category.id,
             name: category.name,
