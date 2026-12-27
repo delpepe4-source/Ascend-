@@ -33,7 +33,53 @@ const MotionModule = (() => {
 
         return element;
     }
+/* ========================================
+   EXERCISE INSTRUCTION LOOKUP
+======================================== */
 
+function findExerciseInstructions(exerciseId) {
+
+    const root = window.ExerciseInstructions;
+
+    if (!root || !exerciseId) return null;
+
+    const visited = new Set();
+
+    function search(group) {
+
+        if (
+            !group ||
+            typeof group !== "object" ||
+            visited.has(group)
+        ) {
+            return null;
+        }
+
+        visited.add(group);
+
+        if (
+            Object.prototype.hasOwnProperty.call(
+                group,
+                exerciseId
+            )
+        ) {
+            return group[exerciseId];
+        }
+
+        for (const value of Object.values(group)) {
+
+            const result = search(value);
+
+            if (result) return result;
+
+        }
+
+        return null;
+    }
+
+    return search(root);
+}
+   
     /* ========================================
        MOTION HERO
     ======================================== */
