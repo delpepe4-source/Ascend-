@@ -14,19 +14,19 @@ const HomeModule = (() => {
         {
             title: "The Quiet Within",
             artist: "A moment to slow down",
-            image: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85",
+            image: "assets/images/home/music-quiet-within.jpg",
             src: ""
         },
         {
             title: "Into the Open",
             artist: "Find your own direction",
-            image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=85",
+            image: "assets/images/home/music-into-open.jpg",
             src: ""
         },
         {
             title: "Beyond the Horizon",
             artist: "Keep moving forward",
-            image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
+            image: "assets/images/home/music-beyond-horizon.jpg",
             src: ""
         }
     ];
@@ -520,5 +520,3 @@ window.HomeModule = HomeModule;
 window.nextTrack = HomeModule.nextTrack;
 window.previousTrack = HomeModule.previousTrack;
 window.togglePlay = HomeModule.togglePlay;
-
-
