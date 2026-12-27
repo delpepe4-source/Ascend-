@@ -1,1 +1,1308 @@
 
+/* MOTION PANEL */
+.internal-screen.motion-active {
+  padding-bottom:90px;
+}
+
+.motion-active .screen-top {
+  margin-bottom:7px;
+  gap:13px;
+}
+
+.motion-active .screen-title {
+  font-size:29px;
+  letter-spacing:-.8px;
+}
+
+.motion-subtitle {
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+.motion-hero {
+  height:260px;
+  border-radius:5px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85') center 45%/cover;
+  margin-bottom:24px;
+}
+
+.motion-hero-content {
+  position:absolute;
+  bottom:22px;
+  left:20px;
+  right:20px;
+}
+
+.motion-eyebrow {
+  font-size:10px;
+  letter-spacing:1.7px;
+  color:#a0b39f;
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+.motion-hero h2 {
+  font-family:'Montserrat',sans-serif;
+  font-size:23px;
+  line-height:1.3;
+  font-weight:500;
+  margin-bottom:7px;
+}
+
+.motion-hero p {
+  font-size:12px;
+  color:#deded8;
+}
+
+.motion-section {
+  margin-top:27px;
+}
+
+.motion-section-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.motion-section-header h2 {
+  font-family:'Montserrat',sans-serif;
+  font-size:19px;
+  font-weight:500;
+}
+
+.motion-view-all {
+  color:#a0b39f;
+  font-size:10px;
+  letter-spacing:.7px;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.motion-activity-list {
+  display:flex;
+  flex-direction:column;
+}
+
+.motion-activity {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;
+}
+
+.motion-activity:first-child {
+  padding-top:0;
+}
+
+.motion-activity:last-child {
+  border-bottom:none;
+}
+
+.motion-activity-image {
+  width:62px;
+  height:62px;
+  flex-shrink:0;
+  border-radius:4px;
+  object-fit:cover;
+}
+
+.motion-activity-info {
+  flex:1;
+  min-width:0;
+}
+
+.motion-activity-info h3 {
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.motion-activity-info p {
+  font-size:11px;
+  color:#aeb5ac;
+}
+
+.motion-activity-arrow {
+  color:#879087;
+  font-size:20px;
+}
+
+.motion-space {
+  margin-top:28px;
+}
+
+.motion-space>.motion-eyebrow {
+  margin-bottom:13px;
+}
+
+.motion-feature-card {
+  width:100%;
+  height:104px;
+  position:relative;
+  overflow:hidden;
+  border-radius:5px;
+  margin-bottom:13px;
+  display:flex;
+  align-items:flex-end;
+  background-size:cover;
+  background-position:center;
+  cursor:pointer;
+  transition:opacity .2s ease;
+  border:none;
+  text-align:left;
+  color:white;
+}
+
+.motion-feature-card:active {
+  opacity:.8;
+}
+
+.motion-feature-card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.12));
+  pointer-events:none;
+}
+
+.motion-workouts {
+  background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1200&q=85');
+}
+
+.motion-plans {
+  background-image:url('https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=1200&q=85');
+}
+
+.motion-feature-content {
+  position:relative;
+  z-index:1;
+  padding:13px 16px;
+}
+
+.motion-feature-content h2 {
+  font-family:'Montserrat',sans-serif;
+  font-size:17px;
+  font-weight:500;
+  margin-bottom:3px;
+}
+
+.motion-feature-content p {
+  font-size:11px;
+  color:#e0e0e0;
+}
+
+.motion-closing-thought {
+  margin-top:30px;
+  padding:30px 12px 18px;
+  border-top:1px solid var(--line);
+  text-align:center;
+}
+
+.motion-closing-thought .motion-eyebrow {
+  margin-bottom:13px;
+}
+
+.motion-closing-thought h2 {
+  font-family:'Montserrat',sans-serif;
+  font-size:19px;
+  line-height:1.55;
+  font-weight:400;
+  max-width:400px;
+  margin:0 auto 10px;
+}
+
+.motion-closing-thought p {
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* NOURISH PANEL */
+.internal-screen.nourish-active {
+  padding-bottom:65px;
+}
+
+.nourish-active .screen-top {
+  margin-bottom:27px;
+  gap:13px;
+}
+
+.nourish-active .screen-title {
+  font-size:27px;
+  letter-spacing:-.8px;
+}
+
+.nourish-subtitle {
+  font-size:13px;
+  color:#999b98;
+  margin-top:-20px;
+  margin-bottom:27px;
+}
+
+.nourish-hero {
+  height:205px;
+  border-radius:15px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.08)),url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=85") center 48%/cover;
+  margin-bottom:30px;
+}
+
+.nourish-hero-content {
+  position:absolute;
+  left:19px;
+  right:19px;
+  bottom:20px;
+}
+
+.nourish-eyebrow {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#ddd;
+  margin-bottom:9px;
+  font-weight:600;
+}
+
+.nourish-hero h2 {
+  font-family:'Montserrat',sans-serif;
+  font-size:23px;
+  font-weight:500;
+  line-height:1.3;
+  margin-bottom:7px;
+}
+
+.nourish-hero p {
+  font-size:11px;
+  color:#ddd;
+  line-height:1.6;
+  max-width:280px;
+}
+
+.nourish-section {
+  margin-bottom:30px;
+}
+
+.nourish-section-heading {
+  font-family:'Montserrat',sans-serif;
+  font-size:16px;
+  font-weight:500;
+  margin-bottom:14px;
+  letter-spacing:-.2px;
+  color:#f5f5f2;
+}
+
+.nourish-card {
+  background:#151616;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:13px;
+  padding:19px;
+}
+
+.nourish-nutrition-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:10px;
+}
+
+.nourish-nutrition-label {
+  color:#999b98;
+  font-size:9px;
+  letter-spacing:1.5px;
+  margin-bottom:8px;
+}
+
+.nourish-calories {
+  font-family:'Montserrat',sans-serif;
+  font-size:35px;
+  font-weight:500;
+  letter-spacing:-1.5px;
+}
+
+.nourish-calories-unit {
+  color:#999b98;
+  font-size:11px;
+  padding-bottom:6px;
+}
+
+.nourish-divider {
+  height:1px;
+  background:rgba(255,255,255,.10);
+  margin:19px 0;
+}
+
+.nourish-macro-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.nourish-macro-item {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.nourish-macro-value {
+  font-family:'Montserrat',sans-serif;
+  font-size:20px;
+  font-weight:500;
+}
+
+.nourish-macro-name {
+  color:#999b98;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.nourish-log-button {
+  height:46px;
+  width:100%;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#f5f5f2;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.3px;
+  margin-top:12px;
+}
+
+.nourish-calculator {
+  background:#151616;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:13px;
+  padding:18px;
+  margin-top:12px;
+}
+
+.nourish-calculator-title {
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  margin-bottom:5px;
+}
+
+.nourish-calculator-subtitle {
+  color:#999b98;
+  font-size:10px;
+  margin-bottom:17px;
+}
+
+.nourish-field-row {
+  display:flex;
+  gap:9px;
+  margin-bottom:16px;
+}
+
+.nourish-field {
+  background:#202121;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:7px;
+  height:42px;
+  padding:0 11px;
+  display:flex;
+  align-items:center;
+  color:#888;
+  font-size:11px;
+}
+
+.nourish-food-field {
+  flex:1;
+}
+
+.nourish-weight-field {
+  width:105px;
+}
+
+.nourish-results {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+}
+
+.nourish-result {
+  background:#202121;
+  border-radius:7px;
+  padding:11px 5px;
+  text-align:center;
+}
+
+.nourish-result-value {
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  margin-bottom:5px;
+}
+
+.nourish-result-label {
+  color:#999b98;
+  font-size:8px;
+  letter-spacing:.5px;
+}
+
+.nourish-calculator-hint {
+  color:#777;
+  font-size:9px;
+  text-align:center;
+  margin-top:13px;
+}
+
+.nourish-explore {
+  margin-top:31px;
+}
+
+.nourish-photo-card {
+  height:104px;
+  width:100%;
+  border-radius:11px;
+  overflow:hidden;
+  position:relative;
+  margin-bottom:11px;
+  background-size:cover;
+  background-position:center;
+}
+
+.nourish-photo-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.22));
+}
+
+.nourish-recipe-card {
+  background-image:url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85");
+  background-position:center 48%;
+}
+
+.nourish-meal-card {
+  background-image:url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=85");
+  background-position:center 48%;
+}
+
+.nourish-photo-content {
+  position:absolute;
+  left:17px;
+  bottom:17px;
+  z-index:1;
+}
+
+.nourish-photo-content h3 {
+  font-family:'Montserrat',sans-serif;
+  font-size:17px;
+  font-weight:500;
+  margin-bottom:4px;
+}
+
+.nourish-photo-content p {
+  color:#ddd;
+  font-size:10px;
+}
+
+.nourish-footer {
+  border-top:1px solid rgba(255,255,255,.10);
+  margin-top:28px;
+  padding-top:19px;
+  text-align:center;
+  color:#656765;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+/* FORTUNE PANEL */
+.internal-screen.fortune-active {
+  padding-bottom:65px;
+}
+
+.fortune-active .screen-top {
+  margin-bottom:27px;
+  gap:13px;
+}
+
+.fortune-active .screen-title {
+  font-size:27px;
+  letter-spacing:-.8px;
+}
+
+.fortune-subtitle {
+  font-size:13px;
+  color:#999b98;
+  margin-top:-20px;
+  margin-bottom:27px;
+}
+
+.fortune-hero {
+  height:205px;
+  border-radius:15px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.08)),url("https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85") center 48%/cover;
+  margin-bottom:30px;
+}
+
+.fortune-hero-content {
+  position:absolute;
+  left:19px;
+  right:19px;
+  bottom:20px;
+}
+
+.fortune-eyebrow {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#ddd;
+  margin-bottom:9px;
+  font-weight:600;
+}
+
+.fortune-hero h2 {
+  font-family:'Montserrat',sans-serif;
+  font-size:23px;
+  font-weight:500;
+  line-height:1.3;
+  margin-bottom:7px;
+}
+
+.fortune-hero p {
+  font-size:11px;
+  color:#ddd;
+  line-height:1.6;
+  max-width:280px;
+}
+
+.fortune-section {
+  margin-bottom:30px;
+}
+
+.fortune-section-heading {
+  font-family:'Montserrat',sans-serif;
+  font-size:16px;
+  font-weight:500;
+  margin-bottom:14px;
+  letter-spacing:-.2px;
+  color:#f5f5f2;
+}
+
+.fortune-overview,
+.fortune-activity {
+  background:#151616;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:13px;
+  padding:19px;
+}
+
+.fortune-overview-label {
+  color:#999b98;
+  font-size:9px;
+  letter-spacing:1.5px;
+  margin-bottom:8px;
+}
+
+.fortune-balance {
+  font-family:'Montserrat',sans-serif;
+  font-size:34px;
+  font-weight:500;
+  letter-spacing:-1.3px;
+}
+
+.fortune-overview-divider {
+  height:1px;
+  background:rgba(255,255,255,.10);
+  margin:19px 0;
+}
+
+.fortune-overview-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.fortune-overview-item {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.fortune-overview-value {
+  font-family:'Montserrat',sans-serif;
+  font-size:19px;
+  font-weight:500;
+}
+
+.fortune-overview-name {
+  color:#999b98;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.fortune-activity-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+
+.fortune-activity-title {
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+  font-weight:500;
+}
+
+.fortune-view-all {
+  color:#999b98;
+  font-size:9px;
+  letter-spacing:.7px;
+}
+
+.fortune-filters {
+  display:flex;
+  gap:7px;
+  overflow:hidden;
+  margin-bottom:17px;
+}
+
+.fortune-filter {
+  padding:7px 12px;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:20px;
+  color:#999b98;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+.fortune-filter.active {
+  background:#292b2a;
+  color:#f5f5f2;
+  border-color:rgba(255,255,255,.25);
+}
+
+.fortune-transaction {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-top:1px solid rgba(255,255,255,.10);
+}
+
+.fortune-transaction-left {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.fortune-transaction-name {
+  font-size:12px;
+  font-weight:500;
+}
+
+.fortune-transaction-meta {
+  color:#999b98;
+  font-size:9px;
+}
+
+.fortune-transaction-amount {
+  font-family:'Montserrat',sans-serif;
+  font-size:12px;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.fortune-income {
+  color:#a6b9a4;
+}
+
+.fortune-expense {
+  color:#f5f5f2;
+}
+
+.fortune-savings {
+  color:#c5c5b0;
+}
+
+.fortune-photo-card {
+  height:104px;
+  width:100%;
+  border-radius:11px;
+  overflow:hidden;
+  position:relative;
+  margin-bottom:11px;
+  background-size:cover;
+  background-position:center;
+}
+
+.fortune-photo-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.22));
+}
+
+.fortune-savings-photo {
+  background-image:url("https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=85");
+  background-position:center 48%;
+}
+
+.fortune-budget-photo {
+  background-image:url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85");
+  background-position:center 48%;
+}
+
+.fortune-photo-content {
+  position:absolute;
+  left:17px;
+  bottom:17px;
+  z-index:1;
+}
+
+.fortune-photo-content h3 {
+  font-family:'Montserrat',sans-serif;
+  font-size:17px;
+  font-weight:500;
+  margin-bottom:4px;
+}
+
+.fortune-photo-content p {
+  color:#ddd;
+  font-size:10px;
+}
+
+.fortune-detail-card {
+  background:#151616;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:13px;
+  padding:18px;
+}
+
+.fortune-detail-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.fortune-detail-title {
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+  font-weight:500;
+}
+
+.fortune-detail-percent {
+  color:#999b98;
+  font-size:11px;
+}
+
+.fortune-detail-amount {
+  font-family:'Montserrat',sans-serif;
+  font-size:21px;
+  font-weight:500;
+  margin-bottom:6px;
+}
+
+.fortune-detail-caption {
+  color:#999b98;
+  font-size:10px;
+}
+
+.fortune-progress-track {
+  height:4px;
+  width:100%;
+  background:#303231;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:16px;
+}
+
+.fortune-progress-fill {
+  height:100%;
+  background:#8b9d89;
+  border-radius:10px;
+}
+
+.fortune-budget-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.fortune-budget-item {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.fortune-budget-value {
+  font-family:'Montserrat',sans-serif;
+  font-size:19px;
+  font-weight:500;
+}
+
+.fortune-budget-label {
+  color:#999b98;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.fortune-footer {
+  border-top:1px solid rgba(255,255,255,.10);
+  margin-top:28px;
+  padding-top:19px;
+  text-align:center;
+  color:#656765;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+/* RHYTHM PANEL */
+.internal-screen.rhythm-active {
+  padding-bottom:65px;
+}
+
+.rhythm-active .screen-top {
+  margin-bottom:25px;
+  gap:13px;
+}
+
+.rhythm-active .screen-title {
+  font-size:27px;
+  letter-spacing:-.8px;
+}
+
+.rhythm-subtitle {
+  font-size:13px;
+  color:#999b98;
+  margin-top:-18px;
+  margin-bottom:25px;
+}
+
+.rhythm-hero {
+  height:205px;
+  border-radius:13px;
+  overflow:hidden;
+  position:relative;
+  background:
+    linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.12)),
+    url("https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=85")
+    center 48%/cover;
+  margin-bottom:29px;
+}
+
+.rhythm-hero-content {
+  position:absolute;
+  left:19px;
+  right:19px;
+  bottom:19px;
+}
+
+.rhythm-eyebrow {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#d0d4cd;
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+.rhythm-hero h2 {
+  font-family:'Montserrat',sans-serif;
+  font-size:23px;
+  line-height:1.3;
+  font-weight:500;
+  margin-bottom:7px;
+}
+
+.rhythm-hero p {
+  font-size:11px;
+  color:#deded8;
+  line-height:1.6;
+  max-width:300px;
+}
+
+.rhythm-section {
+  margin-bottom:27px;
+}
+
+.rhythm-section-heading {
+  font-family:'Montserrat',sans-serif;
+  font-size:16px;
+  font-weight:500;
+  margin-bottom:13px;
+  color:#f5f5f2;
+}
+
+.rhythm-card {
+  background:#151616;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:13px;
+  padding:17px;
+}
+
+.rhythm-card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.rhythm-card-label {
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+  font-weight:500;
+}
+
+.rhythm-action {
+  color:#a6b9a4;
+  font-size:9px;
+  letter-spacing:.8px;
+  white-space:nowrap;
+}
+
+.rhythm-event {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 0;
+  border-top:1px solid rgba(255,255,255,.09);
+}
+
+.rhythm-event:first-of-type {
+  border-top:none;
+  padding-top:0;
+}
+
+.rhythm-event:last-child {
+  padding-bottom:0;
+}
+
+.rhythm-event-time {
+  width:65px;
+  flex-shrink:0;
+  color:#a6aaa3;
+  font-size:10px;
+}
+
+.rhythm-event-info {
+  flex:1;
+  min-width:0;
+}
+
+.rhythm-event-info h3 {
+  font-size:12px;
+  font-weight:500;
+  color:#f1f1eb;
+}
+
+.rhythm-event-info p {
+  font-size:10px;
+  color:#999b98;
+  margin-top:4px;
+}
+
+.rhythm-event-dot {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#829b83;
+  flex-shrink:0;
+}
+
+.rhythm-upcoming-row {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:13px 0;
+  border-top:1px solid rgba(255,255,255,.09);
+}
+
+.rhythm-upcoming-row:first-of-type {
+  border-top:none;
+  padding-top:0;
+}
+
+.rhythm-date-block {
+  width:39px;
+  flex-shrink:0;
+  text-align:center;
+}
+
+.rhythm-date-day {
+  font-size:8px;
+  letter-spacing:1px;
+  color:#999b98;
+}
+
+.rhythm-date-number {
+  font-family:'Montserrat',sans-serif;
+  font-size:19px;
+  font-weight:500;
+  margin-top:2px;
+}
+
+.rhythm-upcoming-info {
+  flex:1;
+  min-width:0;
+}
+
+.rhythm-upcoming-info h3 {
+  font-size:12px;
+  font-weight:500;
+}
+
+.rhythm-upcoming-info p {
+  font-size:10px;
+  color:#999b98;
+  margin-top:4px;
+}
+
+.rhythm-upcoming-arrow {
+  color:#858a83;
+  font-size:19px;
+}
+
+.rhythm-calendar-card {
+  background:#151616;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:13px;
+  padding:17px 14px;
+}
+
+.rhythm-calendar-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:19px;
+  padding:0 3px;
+}
+
+.rhythm-month {
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;
+  font-weight:500;
+}
+
+.rhythm-month-nav {
+  display:flex;
+  gap:16px;
+  color:#c4c7c0;
+  font-size:19px;
+  line-height:1;
+}
+
+.rhythm-weekdays,
+.rhythm-calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  text-align:center;
+}
+
+.rhythm-weekdays {
+  margin-bottom:9px;
+}
+
+.rhythm-weekdays span {
+  font-size:9px;
+  color:#858a83;
+  font-weight:500;
+}
+
+.rhythm-calendar-grid {
+  row-gap:8px;
+}
+
+.rhythm-day {
+  height:34px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  font-size:11px;
+  color:#d7d8d1;
+}
+
+.rhythm-day.muted {
+  color:#555b55;
+}
+
+.rhythm-day.selected {
+  width:31px;
+  height:31px;
+  margin:1px auto 2px;
+  border-radius:50%;
+  background:#f5f4ee;
+  color:#151616;
+  font-weight:700;
+}
+
+.rhythm-day-dot {
+  position:absolute;
+  bottom:0;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#829b83;
+}
+
+.rhythm-day-dot.gold {
+  background:#b9a77b;
+}
+
+.rhythm-day.selected .rhythm-day-dot {
+  background:#758c78;
+}
+
+.rhythm-legend {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  margin:17px 2px 0;
+  padding-top:13px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+.rhythm-legend-item {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  color:#a6aaa3;
+  font-size:9px;
+  white-space:nowrap;
+}
+
+.rhythm-legend-dot {
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#829b83;
+  flex-shrink:0;
+}
+
+.rhythm-legend-dot.gold {
+  background:#b9a77b;
+}
+
+.rhythm-legend-dot.ivory {
+  background:#f5f4ee;
+}
+
+.rhythm-manager {
+  background:#151616;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:13px;
+  padding:19px;
+}
+
+.rhythm-manager h3 {
+  font-family:'Montserrat',sans-serif;
+  font-size:18px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+
+.rhythm-manager p {
+  font-size:11px;
+  line-height:1.7;
+  color:#999b98;
+  max-width:340px;
+}
+
+.rhythm-add-button {
+  width:100%;
+  height:44px;
+  margin-top:18px;
+  border:1px solid rgba(245,244,238,.55);
+  border-radius:8px;
+  background:transparent;
+  color:#f5f4ee;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.4px;
+}
+
+.rhythm-footer {
+  border-top:1px solid rgba(255,255,255,.10);
+  margin-top:28px;
+  padding-top:19px;
+  text-align:center;
+  color:#656765;
+  font-family:'Montserrat',sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+/* RESPONSIVE PANEL STYLES */
+@media (max-width:380px) {
+  .motion-active {
+    padding-bottom:80px;
+  }
+
+  .motion-hero {
+    height:225px;
+  }
+
+  .motion-feature-card {
+    height:96px;
+  }
+
+  .motion-closing-thought h2 {
+    font-size:17px;
+  }
+
+  .nourish-active {
+    padding-bottom:65px;
+  }
+
+  .nourish-hero {
+    height:190px;
+  }
+
+  .nourish-calories {
+    font-size:31px;
+  }
+
+  .nourish-result-value {
+    font-size:12px;
+  }
+
+  .fortune-active {
+    padding-bottom:65px;
+  }
+
+  .fortune-hero {
+    height:190px;
+  }
+
+  .fortune-balance {
+    font-size:30px;
+  }
+
+  .fortune-overview-value,
+  .fortune-budget-value {
+    font-size:17px;
+  }
+
+  .rhythm-hero {
+    height:190px;
+  }
+
+  .rhythm-legend-item {
+    font-size:8px;
+    gap:4px;
+  }
+
+  .rhythm-calendar-card {
+    padding:15px 10px;
+  }
+}
+
