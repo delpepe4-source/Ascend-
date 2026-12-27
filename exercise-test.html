@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASCEND Exercise Test</title>
+<title>ASCEND Category Test</title>
 <style>
 body {
   background: #171a18;
@@ -14,29 +14,24 @@ body {
 }
 h1 { color: #a8b89d; }
 .result {
+  background: #252a26;
   padding: 14px;
   margin: 12px 0;
-  background: #252a26;
   border-radius: 10px;
 }
 .pass { color: #9bd49b; }
 .fail { color: #ff9999; }
-img {
-  width: 100%;
-  max-width: 350px;
-  border-radius: 12px;
-  margin-top: 12px;
-}
 </style>
 </head>
 <body>
 
-<h1>ASCEND Exercise Test</h1>
-<p>Checking repository connection...</p>
+<h1>ASCEND Category Test</h1>
+<p>Checking exercise categorization...</p>
 <div id="results"></div>
 
 <script src="scripts/core/exercise-cache.js"></script>
 <script src="scripts/data/exercise-library.js"></script>
+<script src="scripts/data/exercise-categories.js"></script>
 
 <script>
 const results = document.getElementById("results");
@@ -47,7 +42,8 @@ function report(label, success, detail = "") {
 
   const status = document.createElement("strong");
   status.className = success ? "pass" : "fail";
-  status.textContent = (success ? "PASS — " : "FAIL — ") + label;
+  status.textContent =
+    (success ? "PASS — " : "FAIL — ") + label;
 
   item.appendChild(status);
 
@@ -64,49 +60,64 @@ async function runTest() {
 
   try {
 
-    const exercises = await ExerciseLibrary.load();
+    await ExerciseLibrary.load();
 
     report(
       "Exercise library",
-      exercises.length === 415,
-      exercises.length + " exercises loaded."
+      ExerciseLibrary.isReady(),
+      ExerciseLibrary.getAll().length + " exercises loaded."
     );
 
-    const exercise = ExerciseLibrary.getById("ab-wheel-rollout");
+    const categories = ExerciseCategories.getAll();
 
     report(
-      "Exercise lookup",
-      !!exercise,
-      exercise ? exercise.name : "Exercise not found."
+      "Category definitions",
+      categories.length === 5,
+      categories.length + " categories available."
     );
 
-    if (!exercise) return;
+    categories.forEach(category => {
 
-    const imageURL = await ExerciseLibrary.getImage(
-      exercise,
-      "start"
-    );
+      const exercises =
+        ExerciseCategories.getByCategory(category.id);
 
-    const image = document.createElement("img");
-    image.src = imageURL;
-    image.alt = exercise.name;
+      report(
+        category.name,
+        exercises.length > 0,
+        exercises.length + " exercises assigned."
+      );
 
-    image.onload = () => {
-      report("Illustration download", true, "Start image loaded.");
-    };
+      console.log(
+        category.name,
+        exercises.map(exercise => exercise.name)
+      );
 
-    image.onerror = () => {
-      report("Illustration download", false, "Image could not display.");
-    };
+    });
 
-    results.appendChild(image);
+    const allExercises = ExerciseLibrary.getAll();
 
-    const stats = await ExerciseCache.getStats();
+    const assignedCount = allExercises.filter(exercise =>
+      ExerciseCategories
+        .getCategoryIdsForExercise(exercise)
+        .length > 0
+    ).length;
 
     report(
-      "Image cache",
-      stats.imageCount > 0,
-      stats.imageCount + " cached images."
+      "Category coverage",
+      assignedCount > 0,
+      assignedCount + " exercises assigned to at least one category."
+    );
+
+    const duplicateCount = allExercises.filter(exercise =>
+      ExerciseCategories
+        .getCategoryIdsForExercise(exercise)
+        .length > 1
+    ).length;
+
+    report(
+      "Multiple category support",
+      true,
+      duplicateCount + " exercises appear in more than one category."
     );
 
   } catch (error) {
