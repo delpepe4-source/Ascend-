@@ -1,57 +1,180 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASCEND Category Audit</title>
+<title>ASCEND Exercise Category Audit</title>
+
 <style>
+:root {
+    --background: #171a18;
+    --card: #252a26;
+    --border: #414740;
+    --text: #f1eee5;
+    --muted: #aaa;
+    --accent: #a8b89d;
+    --warning: #e6bd75;
+    --danger: #df8585;
+    --success: #9fc49d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background: #171a18;
-    color: #f1eee5;
+    background: var(--background);
+    color: var(--text);
     font-family: Arial, sans-serif;
     padding: 22px;
+    margin: 0;
 }
-h1 { color: #a8b89d; }
-.card {
-    background: #252a26;
-    padding: 15px;
-    margin: 14px 0;
-    border-radius: 10px;
+
+h1 {
+    color: var(--accent);
+    margin-bottom: 8px;
 }
-h2 { font-size: 17px; }
-.count { color: #a8b89d; }
-.item {
-    border-top: 1px solid #414740;
-    padding: 9px 0;
-    font-size: 13px;
+
+.subtitle {
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 20px;
 }
-.meta {
-    display: block;
-    color: #aaa;
-    font-size: 11px;
-    margin-top: 4px;
-}
+
 button {
-    background: #a8b89d;
-    color: #171a18;
+    background: var(--accent);
+    color: var(--background);
     border: 0;
     border-radius: 8px;
     padding: 12px 18px;
     font-weight: bold;
+    cursor: pointer;
+}
+
+.card {
+    background: var(--card);
+    padding: 16px;
+    margin: 14px 0;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+h2 {
+    font-size: 17px;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 14px;
+    color: var(--accent);
+}
+
+.count {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.item {
+    border-top: 1px solid var(--border);
+    padding: 10px 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.meta {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.success {
+    color: var(--success);
+}
+
+.warning {
+    color: var(--warning);
+}
+
+.danger {
+    color: var(--danger);
+}
+
+.description {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.empty {
+    color: var(--success);
+    font-size: 13px;
+}
+
+.error {
+    color: var(--danger);
+}
+
+#results {
+    margin-top: 20px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.summary-box {
+    background: #1d221e;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.summary-number {
+    display: block;
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.summary-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 380px) {
+    body {
+        padding: 14px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <h1>ASCEND Category Audit</h1>
-<p>Reviewing refined exercise assignments.</p>
+
+<p class="subtitle">
+    Reviewing explicit exercise assignments from
+    ExerciseCategoryMap.
+</p>
 
 <button onclick="runAudit()">Refresh Audit</button>
-<div id="results">Loading...</div>
+
+<div id="results">Loading exercise library...</div>
 
 <script src="scripts/core/exercise-cache.js"></script>
 <script src="scripts/data/exercise-library.js"></script>
+
+<!-- Load the renamed manual category map -->
 <script src="scripts/data/exercise-categories.js"></script>
 
 <script>
@@ -65,11 +188,40 @@ async function runAudit() {
 
         await ExerciseLibrary.load();
 
+        const exercises = ExerciseLibrary.getAll();
+        const map = window.ExerciseCategoryMap;
+
+        if (!map) {
+            throw new Error(
+                "ExerciseCategoryMap was not found. Check the script filename."
+            );
+        }
+
         results.innerHTML = "";
 
-        const exercises = ExerciseLibrary.getAll();
+        const assignments = map.getAllAssignments();
+        const categories = map.categories;
+        const warmUps = map.getWarmUps();
 
-        function createCard(title, count) {
+        const libraryIds = new Set(
+            exercises.map(exercise => exercise.id)
+        );
+
+        const assignedIds = Object.keys(assignments);
+
+        const missingIds = map.findMissing(exercises);
+
+        const unknownIds = assignedIds.filter(
+            id => !libraryIds.has(id)
+        );
+
+        const assignedCount = exercises.filter(
+            exercise => Boolean(assignments[exercise.id])
+        ).length;
+
+        const unassignedCount = missingIds.length;
+
+        function createCard(title, subtitle) {
 
             const card = document.createElement("section");
             card.className = "card";
@@ -77,99 +229,330 @@ async function runAudit() {
             const heading = document.createElement("h2");
             heading.textContent = title;
 
-            const total = document.createElement("p");
-            total.className = "count";
-            total.textContent = count;
-
             card.appendChild(heading);
-            card.appendChild(total);
+
+            if (subtitle) {
+
+                const description = document.createElement("p");
+                description.className = "description";
+                description.textContent = subtitle;
+
+                card.appendChild(description);
+            }
 
             results.appendChild(card);
 
             return card;
         }
 
-        createCard(
-            "Exercise Library",
-            exercises.length + " exercises loaded."
-        );
-
-        ExerciseCategories.getAll().forEach(category => {
-
-            const list =
-                ExerciseCategories.getByCategory(category.id);
-
-            const card = createCard(
-                category.name,
-                list.length + " exercises"
-            );
-
-            list.slice(0, 25).forEach(exercise => {
-
-                const item = document.createElement("div");
-                item.className = "item";
-
-                const name = document.createElement("strong");
-                name.textContent = exercise.name;
-
-                const meta = document.createElement("span");
-                meta.className = "meta";
-
-                meta.textContent =
-                    "Primary: " +
-                    (exercise.muscles?.primary || []).join(", ") +
-                    " | Pattern: " +
-                    exercise.movementPattern +
-                    " | Type: " +
-                    exercise.category +
-                    " | Warm-up: " +
-                    exercise.isWarmUp;
-
-                item.appendChild(name);
-                item.appendChild(meta);
-
-                card.appendChild(item);
-
-            });
-
-            if (list.length > 25) {
-
-                const more = document.createElement("p");
-                more.textContent =
-                    "And " + (list.length - 25) + " more...";
-
-                card.appendChild(more);
-            }
-        });
-
-        const unassigned =
-            ExerciseCategories.getUncategorized();
-
-        const unassignedCard = createCard(
-            "Uncategorized Exercises",
-            unassigned.length + " exercises"
-        );
-
-        unassigned.slice(0, 25).forEach(exercise => {
+        function addItem(container, exercise, extraText) {
 
             const item = document.createElement("div");
             item.className = "item";
-            item.textContent = exercise.name;
 
-            unassignedCard.appendChild(item);
+            const name = document.createElement("strong");
+            name.textContent = exercise.name;
+
+            const meta = document.createElement("span");
+            meta.className = "meta";
+
+            meta.textContent =
+                "ID: " + exercise.id +
+                " | Primary: " +
+                (exercise.muscles?.primary || []).join(", ") +
+                " | Pattern: " +
+                (exercise.movementPattern || "Not specified") +
+                " | Type: " +
+                (exercise.category || "Not specified") +
+                " | Warm-up: " +
+                Boolean(exercise.isWarmUp);
+
+            item.appendChild(name);
+            item.appendChild(meta);
+
+            if (extraText) {
+
+                const extra = document.createElement("span");
+                extra.className = "meta";
+                extra.textContent = extraText;
+
+                item.appendChild(extra);
+            }
+
+            container.appendChild(item);
+        }
+
+        function addIdList(container, ids) {
+
+            if (!ids.length) {
+
+                const empty = document.createElement("p");
+                empty.className = "empty";
+                empty.textContent = "None found.";
+
+                container.appendChild(empty);
+                return;
+            }
+
+            ids.forEach(id => {
+
+                const item = document.createElement("div");
+                item.className = "item";
+                item.textContent = id;
+
+                container.appendChild(item);
+            });
+        }
+
+        /* =====================================
+           LIBRARY SUMMARY
+        ===================================== */
+
+        const libraryCard = createCard(
+            "Exercise Library",
+            "Original exercise dataset."
+        );
+
+        const summaryGrid = document.createElement("div");
+        summaryGrid.className = "summary-grid";
+
+        const summaryData = [
+            ["415 Library Check", exercises.length],
+            ["Assigned", assignedCount],
+            ["Unassigned", unassignedCount],
+            ["Map Entries", assignedIds.length]
+        ];
+
+        summaryData.forEach(data => {
+
+            const box = document.createElement("div");
+            box.className = "summary-box";
+
+            const number = document.createElement("span");
+            number.className = "summary-number";
+            number.textContent = data[1];
+
+            const label = document.createElement("span");
+            label.className = "summary-label";
+            label.textContent = data[0];
+
+            box.appendChild(number);
+            box.appendChild(label);
+
+            summaryGrid.appendChild(box);
         });
 
-        const summary = createCard(
-            "Audit Complete",
-            "Review the category samples before approving the interface."
+        libraryCard.appendChild(summaryGrid);
+
+        /* =====================================
+           CATEGORY AUDIT
+        ===================================== */
+
+        Object.keys(categories).forEach(categoryKey => {
+
+            const category = categories[categoryKey];
+
+            const list = map.getByCategory(
+                categoryKey,
+                exercises
+            ).slice().sort((a, b) =>
+                a.name.localeCompare(b.name)
+            );
+
+            const card = createCard(
+                category.name,
+                category.description
+            );
+
+            const count = document.createElement("p");
+            count.className = "count";
+            count.textContent = list.length + " exercises";
+
+            card.appendChild(count);
+
+            if (!list.length) {
+
+                const empty = document.createElement("p");
+                empty.className = "empty";
+                empty.textContent = "No exercises assigned.";
+
+                card.appendChild(empty);
+            }
+
+            list.forEach(exercise => {
+                addItem(card, exercise);
+            });
+        });
+
+        /* =====================================
+           WARM-UP AUDIT
+        ===================================== */
+
+        const warmUpCard = createCard(
+            "Warm-up / Activation",
+            "Exercises listed in the map's warmUps array."
         );
+
+        const validWarmUps = warmUps.filter(id =>
+            libraryIds.has(id)
+        );
+
+        const invalidWarmUps = warmUps.filter(id =>
+            !libraryIds.has(id)
+        );
+
+        const warmUpCount = document.createElement("p");
+        warmUpCount.className = "count";
+        warmUpCount.textContent =
+            validWarmUps.length + " valid warm-up entries";
+
+        warmUpCard.appendChild(warmUpCount);
+
+        addIdList(warmUpCard, warmUps);
+
+        if (invalidWarmUps.length) {
+
+            const warning = document.createElement("p");
+            warning.className = "status danger";
+            warning.textContent =
+                "Invalid warm-up IDs: " + invalidWarmUps.join(", ");
+
+            warmUpCard.appendChild(warning);
+        }
+
+        /* =====================================
+           MISSING ASSIGNMENTS
+        ===================================== */
+
+        const missingCard = createCard(
+            "Unassigned Exercises",
+            "Library exercises that have no category assignment."
+        );
+
+        const missingStatus = document.createElement("p");
+        missingStatus.className = missingIds.length
+            ? "status warning"
+            : "status success";
+
+        missingStatus.textContent =
+            missingIds.length
+                ? missingIds.length + " exercises need classification."
+                : "All library exercises have an assignment.";
+
+        missingCard.appendChild(missingStatus);
+
+        addIdList(missingCard, missingIds);
+
+        /* =====================================
+           UNKNOWN MAP IDS
+        ===================================== */
+
+        const unknownCard = createCard(
+            "Unknown Map IDs",
+            "IDs assigned in the map but not found in the exercise library."
+        );
+
+        const unknownStatus = document.createElement("p");
+        unknownStatus.className = unknownIds.length
+            ? "status danger"
+            : "status success";
+
+        unknownStatus.textContent =
+            unknownIds.length
+                ? unknownIds.length + " unknown IDs found."
+                : "All map IDs exist in the library.";
+
+        unknownCard.appendChild(unknownStatus);
+
+        addIdList(unknownCard, unknownIds);
+
+        /* =====================================
+           FINAL AUDIT SUMMARY
+        ===================================== */
+
+        const auditCard = createCard(
+            "Audit Summary",
+            "Structural checks for the current category map."
+        );
+
+        const checks = [
+            {
+                label: "Exercise library loaded",
+                passed: exercises.length > 0,
+                detail: exercises.length + " exercises loaded."
+            },
+            {
+                label: "Every library exercise assigned",
+                passed: missingIds.length === 0,
+                detail: missingIds.length + " unassigned."
+            },
+            {
+                label: "All map IDs valid",
+                passed: unknownIds.length === 0,
+                detail: unknownIds.length + " unknown IDs."
+            },
+            {
+                label: "All warm-up IDs valid",
+                passed: invalidWarmUps.length === 0,
+                detail: invalidWarmUps.length + " invalid warm-up IDs."
+            }
+        ];
+
+        checks.forEach(check => {
+
+            const item = document.createElement("div");
+            item.className = "item";
+
+            const label = document.createElement("strong");
+            label.className = check.passed
+                ? "success"
+                : "danger";
+
+            label.textContent =
+                (check.passed ? "PASS — " : "CHECK — ") +
+                check.label;
+
+            const detail = document.createElement("span");
+            detail.className = "meta";
+            detail.textContent = check.detail;
+
+            item.appendChild(label);
+            item.appendChild(detail);
+
+            auditCard.appendChild(item);
+        });
+
+        const note = document.createElement("p");
+        note.className = "description";
+        note.textContent =
+            "Note: This audit checks final assignments. " +
+            "The current map overwrites repeated IDs, so it cannot " +
+            "detect duplicate assignments that were overwritten.";
+
+        auditCard.appendChild(note);
+
+        console.log("ASCEND Category Audit", {
+            libraryCount: exercises.length,
+            assignedCount,
+            missingIds,
+            unknownIds,
+            warmUps,
+            invalidWarmUps,
+            categoryStats: map.getStats()
+        });
 
     } catch (error) {
 
-        results.textContent =
+        results.innerHTML = "";
+
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "error";
+        errorMessage.textContent =
             "Audit failed: " + error.message;
 
-        console.error(error);
+        results.appendChild(errorMessage);
+
+        console.error("ASCEND Audit Error:", error);
     }
 }
 
