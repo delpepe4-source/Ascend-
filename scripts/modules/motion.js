@@ -987,7 +987,13 @@ async function renderWorkoutScreen() {
     ======================================== */
 
     function handleBack() {
+if (currentView === "exercise-browser") {
 
+    renderWorkoutScreen();
+    return true;
+
+}
+       
         if (currentView === "exercise-list") {
 
             renderWorkoutScreen();
