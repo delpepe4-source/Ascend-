@@ -25,7 +25,7 @@ window.ExerciseInstructions.additional.fullBody = {
 
 };
 
-window.ExerciseInstructions.upperBody = {
+window.ExerciseInstructions.additional.upperBody = {
 
     "dumbbell-reverse-wrist-curl": {
         startingPosition: "Sit with your forearm supported on your thigh or a bench, palm facing downward and wrist just beyond the edge. Hold a light dumbbell.",
@@ -134,8 +134,7 @@ window.ExerciseInstructions.upperBody = {
 
 };
 
-window.ExerciseInstructions.lowerBody = {
-
+window.ExerciseInstructions.additional.lowerBody = {
     "cable-kickback": {
         startingPosition: "Attach an ankle strap to a low cable pulley and secure it around one ankle. Stand facing the machine and hold it for balance.",
         execution: "Keeping your torso stable and knee slightly bent, extend your working leg backward by squeezing your glutes. Return slowly without allowing the weight stack to drop.",
@@ -180,8 +179,7 @@ window.ExerciseInstructions.lowerBody = {
 
 };
 
-window.ExerciseInstructions.core = {
-
+window.ExerciseInstructions.additional.core = {
     "kettlebell-windmill": {
         startingPosition: "Stand with your feet slightly wider than shoulder-width apart. Hold a kettlebell overhead in one hand with your arm extended and eyes on the weight.",
         execution: "Turn your feet slightly away from the raised arm. Hinge at your hips and reach your free hand toward the floor while keeping the kettlebell stable overhead. Return to standing under control.",
