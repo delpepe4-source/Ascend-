@@ -46,9 +46,19 @@ const AscendApp = (() => {
                 HomeModule.initialize();
             }
 
+            // 6. Initialize Motion
+            if (
+                typeof MotionModule !== "undefined" &&
+                typeof MotionModule.initialize === "function"
+            ) {
+                MotionModule.initialize();
+            }
+
             isStarted = true;
 
-            console.log("ASCEND: Application started successfully.");
+            console.log(
+                "ASCEND: Application started successfully."
+            );
 
         } catch (error) {
 
