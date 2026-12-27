@@ -219,44 +219,33 @@ const MotionModule = (() => {
        WORKOUT SCREEN HEADER
     ======================================== */
 
-    function createWorkoutHeader(title, description, backAction, backLabel) {
+    function createWorkoutHeader(title, description) {
 
-        const header = createElement(
-            "div",
-            "workout-screen-header"
-        );
+    const header = createElement(
+        "div",
+        "workout-screen-header"
+    );
 
-        const backButton = createElement(
-            "button",
-            "workout-back-button",
-            backLabel
-        );
+    header.appendChild(createElement(
+        "p",
+        "motion-eyebrow",
+        "YOUR TRAINING SPACE"
+    ));
 
-        backButton.type = "button";
-        backButton.dataset.motionAction = backAction;
+    header.appendChild(createElement(
+        "h2",
+        "workout-screen-title",
+        title
+    ));
 
-        header.appendChild(backButton);
+    header.appendChild(createElement(
+        "p",
+        "workout-screen-description",
+        description
+    ));
 
-        header.appendChild(createElement(
-            "p",
-            "motion-eyebrow",
-            "YOUR TRAINING SPACE"
-        ));
-
-        header.appendChild(createElement(
-            "h2",
-            "workout-screen-title",
-            title
-        ));
-
-        header.appendChild(createElement(
-            "p",
-            "workout-screen-description",
-            description
-        ));
-
-        return header;
-    }
+    return header;
+}
 
     /* ========================================
        CATEGORY CARD
