@@ -1,1 +1,41 @@
 
+:root {
+  --bg:#101211;
+  --surface:#191d1a;
+  --ivory:#f5f4ee;
+  --muted:#c4c7c0;
+  --green:#758c78;
+  --line:rgba(255,255,255,.12);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--ivory);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+
+button {
+  font:inherit;
+}
+
+.page {
+  width:100%;
+  max-width:620px;
+  margin:auto;
+  padding:28px 22px 50px;
+}
+
+/* RESPONSIVE FOUNDATION */
+@media (max-width:380px) {
+  .page {
+    padding:23px 16px 40px;
+  }
+}
+
