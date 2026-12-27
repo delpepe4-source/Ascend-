@@ -51,8 +51,7 @@ const ExerciseCategoryMap = (() => {
 
     assign("fullBody", `
         bear-crawl
-        battle-rope-double-waves
-        burpees
+        battle-rope-double-waves    
         dumbbell-thruster
         hang-clean
         kettlebell-clean
@@ -268,8 +267,6 @@ const ExerciseCategoryMap = (() => {
         hip-adduction-machine
         hip-thrust-machine
         hip-thrusts
-        jump-lunge
-        jump-squat
         kettlebell-deadlift
         kettlebell-goblet-lunge
         kettlebell-goblet-squat
