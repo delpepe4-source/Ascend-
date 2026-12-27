@@ -123,14 +123,13 @@ const NavigationModule = (() => {
 
     event.preventDefault();
 
-    if (
-        currentScreen === "motion" &&
-        window.MotionModule &&
-        typeof window.MotionModule.handleBack === "function" &&
-        window.MotionModule.handleBack()
-    ) {
-        return;
-    }
+ if (
+    window.MotionModule &&
+    typeof window.MotionModule.handleBack === "function" &&
+    window.MotionModule.handleBack()
+) {
+    return;
+}
 
     goHome();
     return;
